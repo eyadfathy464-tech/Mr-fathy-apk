@@ -1397,7 +1397,6 @@
       if (box) box.classList.remove("active");
     }
 
-    // حفظ الحساب مستمراً لحين تسجيل الخروج الصريح
     function persistSessionLocally(userObj) {
       try {
         if (userObj && userObj.role) {
@@ -1437,7 +1436,6 @@
       }
     }
 
-    // حماية من تعليق اللودر أو أخطاء JS غير المتوقعة
     setTimeout(() => {
       hideAppLoader();
     }, 6000);
@@ -2609,7 +2607,7 @@
             const hasHref = sh.link && (sh.link.startsWith("http") || sh.link.startsWith("data:") || sh.link.startsWith("./"));
             return `
               <div class="item-card">
-                <div class="item-title">?? ${sh.title || ""} <span class="badge-active">${typeLabel}</span></div>
+                <div class="item-title">📄 ${sh.title || ""} <span class="badge-active">${typeLabel}</span></div>
                 <div class="item-meta">${sh.grade || ""} ${sh.notes ? "• " + sh.notes : ""} ${sh.fileName ? "• " + sh.fileName : ""}</div>
                 ${hasHref ? `<a href="${sh.link}" target="_blank" rel="noopener noreferrer" download="${sh.fileName || ""}" class="btn btn-primary btn-sm">Open</a>` : ""}
                 ${getEmbedMediaHtml(sh)}
@@ -3882,6 +3880,7 @@
       });
     }, 60000);
   </script>
+
   <script type="module">
     async function initPushNotifications() {
       try {
@@ -3893,7 +3892,7 @@
 
         const PushNotifications = cap.Plugins?.PushNotifications;
         if (!PushNotifications) {
-          console.warn("PushNotifications plugin is not available.");
+          alert("إضافة PushNotifications غير متوفرة داخل التطبيق.");
           return;
         }
 
@@ -3903,25 +3902,26 @@
         }
 
         if (permStatus.receive !== "granted") {
-          console.warn("Push notification permission was not granted.");
+          alert("لم يتم منح صلاحية الإشعارات للتطبيق.");
           return;
         }
 
+        await PushNotifications.removeAllListeners();
+
         await PushNotifications.addListener("registration", (token) => {
-          console.log("FCM Registration Token:", token.value);
           localStorage.setItem("fcm_push_token", token.value);
+          alert("تم تسجيل جهازك لاستقبال الإشعارات بنجاح.\nToken: " + token.value.slice(0, 25) + "...");
         });
 
         await PushNotifications.addListener("registrationError", (error) => {
-          console.error("Push registration error:", JSON.stringify(error));
+          alert("خطأ أثناء تسجيل FCM Token: " + JSON.stringify(error));
         });
 
         await PushNotifications.addListener("pushReceived", (notification) => {
-          console.log("Push notification received in foreground:", JSON.stringify(notification));
+          alert((notification.title ? notification.title + "\n" : "") + (notification.body || "وصل إشعار جديد"));
         });
 
         await PushNotifications.addListener("pushActionPerformed", (action) => {
-          console.log("Push notification action performed:", JSON.stringify(action));
           const targetUrl = action.notification?.data?.url;
           if (targetUrl) {
             window.location.href = targetUrl;
@@ -3930,7 +3930,7 @@
 
         await PushNotifications.register();
       } catch (err) {
-        console.error("Error initializing Push Notifications:", err);
+        alert("حدث خطأ في initPushNotifications: " + (err?.message || String(err)));
       }
     }
 
