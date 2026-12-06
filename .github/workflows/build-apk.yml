@@ -52,11 +52,10 @@ jobs:
       - name: Build Debug APK
         run: |
           export ANDROID_HOME=/usr/local/lib/android/sdk
+          export GRADLE_OPTS="-Dorg.gradle.daemon=false -Dorg.gradle.jvmargs=-Xmx4g"
           cd android
           chmod +x gradlew
-          ./gradlew --stop || true
-          rm -rf ~/.gradle/caches/jars-*
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleDebug --no-daemon --max-workers=2
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
