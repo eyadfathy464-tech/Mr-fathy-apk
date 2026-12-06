@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "205413041371",
+    "project_id": "mr-fathy-platform",
+    "storage_bucket": "mr-fathy-platform.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:205413041371:android:38af3f686ba4a5012f78fe",
+        "android_client_info": {
+          "package_name": "com.mrfathy.platform"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDVBRqcDB1bZEa895HP8V2tRXX5a8VCxko"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
