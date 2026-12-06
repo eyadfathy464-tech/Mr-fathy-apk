@@ -42,6 +42,12 @@
       position: relative;
     }
 
+    /* إخفاء الهيدر تلقائياً أثناء شاشة تسجيل الدخول */
+    body.auth-screen header.topbar,
+    body.auth-screen .topbar {
+      display: none !important;
+    }
+
     .page-watermark {
       position: fixed;
       inset: 0;
@@ -367,7 +373,6 @@
       backdrop-filter: blur(8px);
     }
 
-    /* هيدر داخلي أنيق للبطاقات الرئيسية */
     .hero-banner {
       background: linear-gradient(135deg, #f8faff 0%, #eef3fb 100%);
       border: 1px solid #d6e0f0;
@@ -765,6 +770,80 @@
       border: 1px solid var(--border);
     }
 
+    /* شاشة تحميل خفيفة لمنع تعليق الواجهة أثناء التحديث أو ضعف الشبكة */
+    #app-loader {
+      position: fixed;
+      inset: 0;
+      background: rgba(238, 242, 247, 0.86);
+      backdrop-filter: blur(4px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      z-index: 200;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    #app-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-spinner {
+      width: 42px;
+      height: 42px;
+      border: 4px solid #cbd5e1;
+      border-top-color: var(--navy);
+      border-radius: 50%;
+      animation: appSpin 0.8s linear infinite;
+    }
+
+    @keyframes appSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* كارت إعادة المحاولة عند انقطاع الاتصال */
+    #app-network-error {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(238, 242, 247, 0.95);
+      z-index: 210;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+
+    #app-network-error.active {
+      display: flex;
+    }
+
+    .error-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .error-card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: var(--navy);
+    }
+
+    .error-card p {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -782,7 +861,20 @@
     }
   </style>
 </head>
-<body>
+<body class="auth-screen">
+  <div id="app-loader" aria-live="polite">
+    <div class="loader-spinner"></div>
+    <div style="font-size: 14px; color: var(--navy); font-weight: 800;">جاري تحميل المنصة...</div>
+  </div>
+
+  <div id="app-network-error" role="alert">
+    <div class="error-card">
+      <h3>تعذّر الاتصال بالمنصة</h3>
+      <p>تأكد من اتصالك بالإنترنت أو أن التحديث قيد النشر، ثم اضغط إعادة المحاولة.</p>
+      <button type="button" class="btn btn-primary" style="width:100%;" id="retry-connection-btn">إعادة المحاولة</button>
+    </div>
+  </div>
+
   <div id="pageWatermark" class="page-watermark hidden" aria-hidden="true"></div>
 
   <header class="topbar">
@@ -1281,6 +1373,96 @@
       doc
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+    const SESSION_STORAGE_KEY = "mr_fathy_active_session_v1";
+    const ACCOUNT_PERSIST_KEY = "mr_fathy_persisted_account_v1";
+
+    function hideAppLoader() {
+      const loader = document.getElementById("app-loader");
+      if (loader) loader.classList.add("hidden");
+    }
+
+    function showAppLoader() {
+      const loader = document.getElementById("app-loader");
+      if (loader) loader.classList.remove("hidden");
+    }
+
+    function showNetworkRetryCard() {
+      hideAppLoader();
+      const box = document.getElementById("app-network-error");
+      if (box) box.classList.add("active");
+    }
+
+    function hideNetworkRetryCard() {
+      const box = document.getElementById("app-network-error");
+      if (box) box.classList.remove("active");
+    }
+
+    // حفظ الحساب مستمراً لحين تسجيل الخروج الصريح
+    function persistSessionLocally(userObj) {
+      try {
+        if (userObj && userObj.role) {
+          const normalized = {
+            ...userObj,
+            savedAt: userObj.savedAt || new Date().toISOString(),
+            keepLoggedIn: true
+          };
+          const serialized = JSON.stringify(normalized);
+          localStorage.setItem(SESSION_STORAGE_KEY, serialized);
+          localStorage.setItem(ACCOUNT_PERSIST_KEY, serialized);
+        } else {
+          localStorage.removeItem(SESSION_STORAGE_KEY);
+          localStorage.removeItem(ACCOUNT_PERSIST_KEY);
+        }
+      } catch (e) {
+        console.warn("Session storage write warning:", e);
+      }
+    }
+
+    function readSavedSessionLocally() {
+      try {
+        const rawActive = localStorage.getItem(SESSION_STORAGE_KEY);
+        const rawBackup = localStorage.getItem(ACCOUNT_PERSIST_KEY);
+        const raw = rawActive || rawBackup;
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.role) {
+          if (!rawActive) {
+            localStorage.setItem(SESSION_STORAGE_KEY, raw);
+          }
+          return parsed;
+        }
+        return null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // حماية من تعليق اللودر أو أخطاء JS غير المتوقعة
+    setTimeout(() => {
+      hideAppLoader();
+    }, 6000);
+
+    window.addEventListener("error", (ev) => {
+      console.warn("Runtime error caught:", ev.message || ev.error);
+      hideAppLoader();
+    });
+
+    window.addEventListener("unhandledrejection", (ev) => {
+      console.warn("Promise rejection caught:", ev.reason);
+      hideAppLoader();
+    });
+
+    const retryConnBtn = document.getElementById("retry-connection-btn");
+    if (retryConnBtn) {
+      retryConnBtn.addEventListener("click", () => {
+        hideNetworkRetryCard();
+        showAppLoader();
+        const url = new URL(window.location.href);
+        url.searchParams.set("_t", Date.now());
+        window.location.replace(url.toString());
+      });
+    }
+
     const MASTER_LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420">
       <defs>
         <linearGradient id="navyGrad" x1="0" y1="0" x2="1" y2="1">
@@ -1540,10 +1722,12 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
+    const initialRestoredUser = readSavedSessionLocally();
+
     const state = {
       lang: "ar",
       networkQuality: "online",
-      currentUser: null,
+      currentUser: initialRestoredUser,
       studentTab: "schedules",
       adminSection: "notices",
       adminUsername: "admin",
@@ -1571,6 +1755,10 @@
       pickedSheetDataUrl: "",
       draftStudentAvatar: ""
     };
+
+    if (state.currentUser) {
+      persistSessionLocally(state.currentUser);
+    }
 
     function t(key) {
       return TRANSLATIONS[state.lang]?.[key] || TRANSLATIONS.ar[key] || key;
@@ -1634,11 +1822,15 @@
 
     window.addEventListener("online", () => {
       detectConnectionSpeed();
+      hideNetworkRetryCard();
       refreshAllData(false);
     });
     window.addEventListener("offline", () => {
       state.networkQuality = "offline";
       updateNetworkPillUI();
+      if (!state.currentUser && !readSavedSessionLocally()) {
+        showNetworkRetryCard();
+      }
     });
 
     function applyLanguageUI() {
@@ -1872,39 +2064,47 @@
     async function refreshAllData(showToast = false) {
       closeAllDropdowns();
       detectConnectionSpeed();
-      await loadSettingsFromCloud();
-      state.students = await loadCollectionSafe("students", state.students);
-      state.notices = await loadCollectionSafe("notices", state.notices);
-      state.schedules = await loadCollectionSafe("schedules", state.schedules);
-      state.sheets = await loadCollectionSafe("sheets", state.sheets);
-      state.exams = await loadCollectionSafe("exams", state.exams);
-      state.pastExams = await loadCollectionSafe("pastExams", state.pastExams);
-      state.results = await loadCollectionSafe("results", state.results);
-
-      await expireOutdatedExams();
-
-      if (state.currentUser?.role === "student") {
-        const currentSt = state.students.find(
-          (s) => String(s.code || "").toLowerCase() === String(state.currentUser.code).toLowerCase()
-        );
-        if (currentSt) {
-          if (currentSt.isActive === false) {
-            alert("تم إيقاف هذا الكود مؤقتاً. يرجى التواصل مع إدارة المنصة.");
-            logoutUser();
-            return;
-          }
-          state.currentUser.name = currentSt.name || state.currentUser.name;
-          state.currentUser.grade = currentSt.grade || state.currentUser.grade;
-          state.currentUser.avatar = currentSt.avatar || state.currentUser.avatar || "";
+      try {
+        if (!state.currentUser) {
+          const saved = readSavedSessionLocally();
+          if (saved) state.currentUser = saved;
         }
-        renderStudentDashboard();
-      } else if (state.currentUser?.role === "admin" || state.currentUser?.role === "secretary") {
-        applyStaffPermissionsUI();
-        renderAdminListsAndTables();
-      }
 
-      if (showToast) {
-        alert(state.lang === "en" ? "Synced to cloud successfully." : "تم النسخ للسحابة وتحديث البيانات بنجاح.");
+        await loadSettingsFromCloud();
+        state.students = await loadCollectionSafe("students", state.students);
+        state.notices = await loadCollectionSafe("notices", state.notices);
+        state.schedules = await loadCollectionSafe("schedules", state.schedules);
+        state.sheets = await loadCollectionSafe("sheets", state.sheets);
+        state.exams = await loadCollectionSafe("exams", state.exams);
+        state.pastExams = await loadCollectionSafe("pastExams", state.pastExams);
+        state.results = await loadCollectionSafe("results", state.results);
+
+        await expireOutdatedExams();
+
+        if (state.currentUser?.role === "student") {
+          const currentSt = state.students.find(
+            (s) => String(s.code || "").toLowerCase() === String(state.currentUser.code).toLowerCase()
+          );
+          if (currentSt) {
+            state.currentUser.name = currentSt.name || state.currentUser.name;
+            state.currentUser.grade = currentSt.grade || state.currentUser.grade;
+            state.currentUser.avatar = currentSt.avatar || state.currentUser.avatar || "";
+            persistSessionLocally(state.currentUser);
+          }
+          renderStudentDashboard();
+        } else if (state.currentUser?.role === "admin" || state.currentUser?.role === "secretary") {
+          persistSessionLocally(state.currentUser);
+          applyStaffPermissionsUI();
+          renderAdminListsAndTables();
+        }
+
+        if (showToast) {
+          alert(state.lang === "en" ? "Synced to cloud successfully." : "تم النسخ للسحابة وتحديث البيانات بنجاح.");
+        }
+      } catch (err) {
+        console.warn("refreshAllData error:", err);
+      } finally {
+        hideAppLoader();
       }
     }
 
@@ -1929,7 +2129,15 @@
       closeAllDropdowns();
 
       if (!state.currentUser) {
+        const backupUser = readSavedSessionLocally();
+        if (backupUser) {
+          state.currentUser = backupUser;
+        }
+      }
+
+      if (!state.currentUser) {
         clearExamTimer();
+        document.body.classList.add("auth-screen");
         loginView.classList.remove("hidden");
         studentView.classList.add("hidden");
         adminView.classList.add("hidden");
@@ -1942,6 +2150,7 @@
         return;
       }
 
+      document.body.classList.remove("auth-screen");
       loginView.classList.add("hidden");
       guestSettingsWrap.classList.add("hidden");
       logoutBtn.classList.remove("hidden");
@@ -2098,6 +2307,7 @@
       const nextAvatar = state.draftStudentAvatar || "";
       state.currentUser.name = nextName;
       state.currentUser.avatar = nextAvatar;
+      persistSessionLocally(state.currentUser);
 
       const idx = state.students.findIndex(
         (s) => String(s.code) === String(state.currentUser.code)
@@ -2126,78 +2336,87 @@
       const loginId = document.getElementById("usernameInput").value.trim();
       const pass = document.getElementById("passwordInput").value.trim();
 
-      await loadSettingsFromCloud();
+      showAppLoader();
+      try {
+        await loadSettingsFromCloud();
 
-      if (loginId.toLowerCase() === String(state.adminUsername || "admin").trim().toLowerCase()) {
-        if (pass === String(state.adminPassword)) {
-          state.currentUser = {
-            role: "admin",
-            code: state.adminUsername,
-            name: "فتحي محمد",
-            grade: "كل الصفوف"
-          };
-          await refreshAllData(false);
-          applySessionUI();
-        } else {
-          alert("بيانات الدخول غير صحيحة.");
+        if (loginId.toLowerCase() === String(state.adminUsername || "admin").trim().toLowerCase()) {
+          if (pass === String(state.adminPassword)) {
+            state.currentUser = {
+              role: "admin",
+              code: state.adminUsername,
+              name: "فتحي محمد",
+              grade: "كل الصفوف"
+            };
+            persistSessionLocally(state.currentUser);
+            await refreshAllData(false);
+            applySessionUI();
+          } else {
+            alert("بيانات الدخول غير صحيحة.");
+          }
+          return;
         }
-        return;
-      }
 
-      if (loginId.toLowerCase() === String(state.secretaryConfig.username || "secretary").trim().toLowerCase()) {
-        if (pass === String(state.secretaryConfig.password)) {
-          state.currentUser = {
-            role: "secretary",
-            code: state.secretaryConfig.username,
-            name: "السكرتيرة",
-            grade: "كل الصفوف"
-          };
-          await refreshAllData(false);
-          applySessionUI();
-        } else {
-          alert("بيانات الدخول غير صحيحة.");
+        if (loginId.toLowerCase() === String(state.secretaryConfig.username || "secretary").trim().toLowerCase()) {
+          if (pass === String(state.secretaryConfig.password)) {
+            state.currentUser = {
+              role: "secretary",
+              code: state.secretaryConfig.username,
+              name: "السكرتيرة",
+              grade: "كل الصفوف"
+            };
+            persistSessionLocally(state.currentUser);
+            await refreshAllData(false);
+            applySessionUI();
+          } else {
+            alert("بيانات الدخول غير صحيحة.");
+          }
+          return;
         }
-        return;
+
+        if (!state.students.length) {
+          state.students = await loadCollectionSafe("students", []);
+        }
+
+        const found = state.students.find(
+          (s) => String(s.code || "").trim().toLowerCase() === loginId.toLowerCase()
+        );
+
+        if (!found) {
+          alert("بيانات الدخول غير صحيحة. تأكد من اسم المستخدم أو الكود وكلمة المرور.");
+          return;
+        }
+
+        if (found.isActive === false) {
+          alert("هذا الكود موقوف حالياً. يرجى مراجعة المستر.");
+          return;
+        }
+
+        if (String(found.password || "").trim() !== pass) {
+          alert("بيانات الدخول غير صحيحة. تأكد من اسم المستخدم أو الكود وكلمة المرور.");
+          return;
+        }
+
+        state.currentUser = {
+          role: "student",
+          code: found.code,
+          name: found.name,
+          grade: found.grade || "الأول الابتدائي",
+          avatar: found.avatar || ""
+        };
+        persistSessionLocally(state.currentUser);
+
+        await refreshAllData(false);
+        applySessionUI();
+      } finally {
+        hideAppLoader();
       }
-
-      if (!state.students.length) {
-        state.students = await loadCollectionSafe("students", []);
-      }
-
-      const found = state.students.find(
-        (s) => String(s.code || "").trim().toLowerCase() === loginId.toLowerCase()
-      );
-
-      if (!found) {
-        alert("بيانات الدخول غير صحيحة. تأكد من اسم المستخدم أو الكود وكلمة المرور.");
-        return;
-      }
-
-      if (found.isActive === false) {
-        alert("هذا الكود موقوف حالياً. يرجى مراجعة المستر.");
-        return;
-      }
-
-      if (String(found.password || "").trim() !== pass) {
-        alert("بيانات الدخول غير صحيحة. تأكد من اسم المستخدم أو الكود وكلمة المرور.");
-        return;
-      }
-
-      state.currentUser = {
-        role: "student",
-        code: found.code,
-        name: found.name,
-        grade: found.grade || "الأول الابتدائي",
-        avatar: found.avatar || ""
-      };
-
-      await refreshAllData(false);
-      applySessionUI();
     }
 
     function logoutUser() {
       clearExamTimer();
       state.currentUser = null;
+      persistSessionLocally(null);
       document.getElementById("loginForm").reset();
       applySessionUI();
     }
@@ -2390,7 +2609,7 @@
             const hasHref = sh.link && (sh.link.startsWith("http") || sh.link.startsWith("data:") || sh.link.startsWith("./"));
             return `
               <div class="item-card">
-                <div class="item-title">📌 ${sh.title || ""} <span class="badge-active">${typeLabel}</span></div>
+                <div class="item-title">?? ${sh.title || ""} <span class="badge-active">${typeLabel}</span></div>
                 <div class="item-meta">${sh.grade || ""} ${sh.notes ? "• " + sh.notes : ""} ${sh.fileName ? "• " + sh.fileName : ""}</div>
                 ${hasHref ? `<a href="${sh.link}" target="_blank" rel="noopener noreferrer" download="${sh.fileName || ""}" class="btn btn-primary btn-sm">Open</a>` : ""}
                 ${getEmbedMediaHtml(sh)}
@@ -3407,6 +3626,7 @@
         state.currentUser.code = nextUsername;
       }
 
+      persistSessionLocally(state.currentUser);
       document.getElementById("currentStaffPassInput").value = "";
       document.getElementById("newStaffPassInput").value = "";
       document.getElementById("confirmStaffPassInput").value = "";
@@ -3580,7 +3800,7 @@
       const pastWrap = document.getElementById("adminPastExamsWrap");
       if (pastWrap) {
         pastWrap.innerHTML = !state.pastExams.length
-          ? `<p style="color: var(--muted); font-size:13px;">—</p>`
+          ? `<p style="color:var(--muted); font-size:13px;">—</p>`
           : state.pastExams.map((ex) => {
               const qCount = Array.isArray(ex.questions) ? ex.questions.length : 0;
               return `
@@ -3651,8 +3871,8 @@
     applyLogoAssets();
     detectConnectionSpeed();
     applyLanguageUI();
-    refreshAllData(false);
     applySessionUI();
+    refreshAllData(false);
 
     setInterval(() => {
       detectConnectionSpeed();
@@ -3661,6 +3881,64 @@
         else if (state.currentUser) renderAdminListsAndTables();
       });
     }, 60000);
+  </script>
+  <script type="module">
+    async function initPushNotifications() {
+      try {
+        const cap = window.Capacitor;
+        if (!cap || !cap.isNativePlatform || !cap.isNativePlatform()) {
+          console.log("Running in browser - Native Push Notifications skipped.");
+          return;
+        }
+
+        const PushNotifications = cap.Plugins?.PushNotifications;
+        if (!PushNotifications) {
+          console.warn("PushNotifications plugin is not available.");
+          return;
+        }
+
+        let permStatus = await PushNotifications.checkPermissions();
+        if (permStatus.receive === "prompt") {
+          permStatus = await PushNotifications.requestPermissions();
+        }
+
+        if (permStatus.receive !== "granted") {
+          console.warn("Push notification permission was not granted.");
+          return;
+        }
+
+        await PushNotifications.addListener("registration", (token) => {
+          console.log("FCM Registration Token:", token.value);
+          localStorage.setItem("fcm_push_token", token.value);
+        });
+
+        await PushNotifications.addListener("registrationError", (error) => {
+          console.error("Push registration error:", JSON.stringify(error));
+        });
+
+        await PushNotifications.addListener("pushReceived", (notification) => {
+          console.log("Push notification received in foreground:", JSON.stringify(notification));
+        });
+
+        await PushNotifications.addListener("pushActionPerformed", (action) => {
+          console.log("Push notification action performed:", JSON.stringify(action));
+          const targetUrl = action.notification?.data?.url;
+          if (targetUrl) {
+            window.location.href = targetUrl;
+          }
+        });
+
+        await PushNotifications.register();
+      } catch (err) {
+        console.error("Error initializing Push Notifications:", err);
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initPushNotifications);
+    } else {
+      initPushNotifications();
+    }
   </script>
 </body>
 </html>
