@@ -54,7 +54,9 @@ jobs:
           export ANDROID_HOME=/usr/local/lib/android/sdk
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew --stop || true
+          rm -rf ~/.gradle/caches/jars-*
+          ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
