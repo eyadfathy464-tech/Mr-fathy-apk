@@ -36,8 +36,8 @@ jobs:
 
       - name: Install dependencies and Capacitor Android
         run: |
-          npm install
-          npm install -D @capacitor/assets @capacitor/push-notifications
+          npm install --legacy-peer-deps
+          npm install -D --legacy-peer-deps @capacitor/assets @capacitor/push-notifications
           npx cap add android
           mkdir -p android/app
           cp google-services.json android/app/google-services.json
