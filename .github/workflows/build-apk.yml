@@ -39,7 +39,6 @@ jobs:
           npm install --legacy-peer-deps
           npm install --no-save --legacy-peer-deps @capacitor/assets @capacitor/push-notifications
 
-          # لو مجلد www غير موجود وفيه index.html في الجذر، انسخه إلى www (أو المسار المعتمد في capacitor.config)
           if [ -f "index.html" ]; then
             mkdir -p www
             cp index.html www/index.html
