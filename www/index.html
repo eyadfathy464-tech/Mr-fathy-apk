@@ -1,0 +1,3666 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MR. FATHY MOHAMED ABDELHAMED</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0f2342;
+      --navy-dark: #09162b;
+      --navy-mid: #1a3763;
+      --gold: #d4a017;
+      --gold-light: #f3d27a;
+      --bg: #eef2f7;
+      --card: #ffffff;
+      --text: #152030;
+      --muted: #5d6b7e;
+      --border: #dfe5ee;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --shadow: 0 12px 32px rgba(15, 35, 66, 0.08);
+      --shadow-lg: 0 20px 48px rgba(9, 22, 43, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(212, 160, 23, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(26, 55, 99, 0.09), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      position: relative;
+    }
+
+    .page-watermark {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: min(480px, 75vw);
+      opacity: 0.08;
+    }
+
+    /* هيدر عصري أنيق */
+    .topbar {
+      background: linear-gradient(125deg, #071122 0%, #0f2342 55%, #193866 100%);
+      color: #fff;
+      padding: 13px 20px;
+      box-shadow: 0 8px 28px rgba(7, 17, 34, 0.24);
+      border-bottom: 1px solid rgba(243, 210, 122, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      backdrop-filter: blur(12px);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .brand-logo-img {
+      width: 56px;
+      height: 56px;
+      border-radius: 15px;
+      object-fit: contain;
+      background: #fff;
+      padding: 4px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+    }
+
+    .brand p {
+      margin: 3px 0 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--gold-light);
+      background: rgba(255, 255, 255, 0.08);
+      display: inline-block;
+      padding: 1px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(243, 210, 122, 0.22);
+    }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .net-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .net-pill.online {
+      background: rgba(22, 163, 74, 0.22);
+      color: #86efac;
+      border: 1px solid rgba(134, 239, 172, 0.4);
+    }
+
+    .net-pill.weak {
+      background: rgba(245, 158, 11, 0.25);
+      color: #fde047;
+      border: 1px solid rgba(253, 224, 71, 0.45);
+    }
+
+    .net-pill.offline {
+      background: rgba(220, 38, 38, 0.25);
+      color: #fca5a5;
+      border: 1px solid rgba(252, 165, 165, 0.45);
+    }
+
+    .student-profile-pill {
+      padding: 4px 13px 4px 6px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(243, 210, 122, 0.35);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    }
+
+    html[dir="ltr"] .student-profile-pill {
+      padding: 4px 6px 4px 13px;
+    }
+
+    .student-avatar {
+      width: 31px;
+      height: 31px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--navy-dark);
+      font-weight: 900;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--gold-light);
+      flex-shrink: 0;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .student-avatar-lg {
+      width: 68px;
+      height: 68px;
+      font-size: 21px;
+    }
+
+    .dropdown-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 235px;
+      background: #fff;
+      color: var(--text);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      padding: 6px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    html[dir="ltr"] .dropdown-menu {
+      left: auto;
+      right: 0;
+    }
+
+    .dropdown-item {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 11px;
+      text-align: right;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s ease;
+    }
+
+    html[dir="ltr"] .dropdown-item {
+      text-align: left;
+    }
+
+    .dropdown-item:hover {
+      background: #eef3fa;
+    }
+
+    .dropdown-item.compact {
+      padding: 7px 10px;
+      font-size: 12px;
+    }
+
+    .dropdown-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 3px 4px;
+    }
+
+    .timer-pill {
+      background: #fef2f2;
+      color: var(--danger);
+      border: 1.5px solid #fecaca;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.15s ease, background 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: 9px;
+    }
+
+    .btn-xs {
+      padding: 5px 10px;
+      font-size: 11.5px;
+      border-radius: 9px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(15, 35, 66, 0.18);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--navy-dark);
+      box-shadow: 0 4px 12px rgba(212, 160, 23, 0.25);
+    }
+
+    .btn-gold:hover {
+      background: linear-gradient(135deg, var(--gold), #b9880c);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--navy);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline.active,
+    .btn-outline:hover {
+      border-color: var(--navy);
+      background: #eef3fa;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-warning {
+      background: var(--warning);
+      color: #fff;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 24px auto;
+      padding: 0 16px 56px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(223, 229, 238, 0.9);
+      margin-bottom: 18px;
+      backdrop-filter: blur(8px);
+    }
+
+    /* هيدر داخلي أنيق للبطاقات الرئيسية */
+    .hero-banner {
+      background: linear-gradient(135deg, #f8faff 0%, #eef3fb 100%);
+      border: 1px solid #d6e0f0;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .login-card {
+      max-width: 480px;
+      margin: 26px auto;
+      border-top: 4px solid var(--gold);
+      border-radius: 22px;
+      background: #ffffff;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .login-logo-box {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .login-logo-img {
+      width: 260px;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto 10px;
+      border-radius: 16px;
+      object-fit: contain;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--navy);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(15, 35, 66, 0.08);
+    }
+
+    .input-with-icon {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .input-with-icon input {
+      flex: 1;
+    }
+
+    .file-icon-btn {
+      width: 46px;
+      height: 44px;
+      border-radius: 11px;
+      border: 1.5px solid var(--navy);
+      background: #eef3fa;
+      color: var(--navy);
+      font-size: 19px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .file-icon-btn:hover {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .welcome-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .welcome-title {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .grade-tag {
+      background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+      color: #fff;
+      padding: 6px 15px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      border: 1px solid rgba(243, 210, 122, 0.35);
+    }
+
+    .notice-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-right: 5px solid var(--gold);
+      border-radius: 13px;
+      padding: 13px 16px;
+      margin-bottom: 12px;
+    }
+
+    html[dir="ltr"] .notice-box {
+      border-right: 1px solid #fde68a;
+      border-left: 5px solid var(--gold);
+    }
+
+    .notice-title {
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 16px 0 4px;
+    }
+
+    .admin-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin: 14px 0 4px;
+    }
+
+    .item-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      background: #fcfdff;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .item-card:hover {
+      box-shadow: 0 6px 18px rgba(15, 35, 66, 0.06);
+    }
+
+    .item-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .item-title {
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 15px;
+      margin: 0 0 6px;
+    }
+
+    .item-meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .media-preview {
+      margin-top: 10px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      padding: 8px;
+    }
+
+    .media-preview img {
+      max-width: 100%;
+      max-height: 340px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .media-preview video,
+    .media-preview audio,
+    .media-preview iframe {
+      width: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .media-preview video,
+    .media-preview iframe {
+      max-height: 360px;
+    }
+
+    .question-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .question-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 8px;
+      cursor: pointer;
+      background: #fff;
+      font-weight: 600;
+    }
+
+    .option-label input {
+      width: auto;
+      margin: 0;
+    }
+
+    .submitted-banner {
+      padding: 20px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #eff6ff, #e0ecff);
+      border: 1px solid #bfdbfe;
+      color: var(--navy);
+      font-weight: 800;
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .elapsed-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--navy-dark);
+      border: 1px solid #93c5fd;
+      font-size: 13.5px;
+      font-weight: 900;
+    }
+
+    .score-banner {
+      padding: 16px;
+      border-radius: 14px;
+      background: #ecfdf5;
+      border: 1px solid #86efac;
+      color: #14532d;
+      font-weight: 800;
+      margin-top: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .perm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .perm-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .perm-box input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      vertical-align: middle;
+    }
+
+    html[dir="ltr"] th,
+    html[dir="ltr"] td {
+      text-align: left;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .badge-active {
+      background: #dcfce7;
+      color: #166534;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .badge-suspended {
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .action-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 22, 43, 0.62);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 768px) {
+      .nav-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="pageWatermark" class="page-watermark hidden" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img id="headerLogoImg" class="brand-logo-img" alt="Mr. Fathy Mohamed Logo" />
+        <div>
+          <h1>MR. FATHY MOHAMED ABDELHAMED</h1>
+          <p id="headerSubtitle" data-i18n="allGrades">كل الصفوف</p>
+        </div>
+      </div>
+
+      <div class="status-bar">
+        <span id="connStatus" class="net-pill online">🟢 أونلاين</span>
+
+        <span id="studentProfileBadge" class="student-profile-pill hidden">
+          <span id="studentHeaderAvatar" class="student-avatar">ST</span>
+          <span id="studentHeaderName">الطالب</span>
+        </span>
+
+        <div id="studentSettingsDropdownWrap" class="dropdown-wrap hidden">
+          <button id="studentSettingsBtn" type="button" class="btn btn-outline btn-xs" onclick="toggleStudentSettingsMenu(event)">
+            ⚙️ <span data-i18n="settings">إعدادات</span>
+          </button>
+          <div id="studentSettingsMenu" class="dropdown-menu hidden" onclick="event.stopPropagation()">
+            <button type="button" class="dropdown-item compact" onclick="openStudentProfileModal()">
+              ✏️ <span data-i18n="changeNamePhoto">تغيير الاسم والصورة</span>
+            </button>
+            <button type="button" class="dropdown-item compact" onclick="refreshAllData(true)">
+              🔄 <span data-i18n="syncCloud">نسخ للسحابة</span>
+            </button>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item compact" onclick="toggleSiteLanguage()">
+              🌐 <span id="langSwitchLabelStudent">English</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="staffSettingsDropdownWrap" class="dropdown-wrap hidden">
+          <button id="staffSettingsBtn" type="button" class="btn btn-outline btn-xs" onclick="toggleStaffSettingsMenu(event)">
+            ⚙️ <span data-i18n="settings">إعدادات</span>
+          </button>
+          <div id="staffSettingsMenu" class="dropdown-menu hidden" onclick="event.stopPropagation()">
+            <button type="button" id="menuItemSecretary" class="dropdown-item compact" onclick="openStaffSectionFromMenu('secretary')">
+              👩‍💼 <span data-i18n="secretaryPerms">السكرتيرة والصلاحيات</span>
+            </button>
+            <button type="button" id="menuItemSecurity" class="dropdown-item compact" onclick="openStaffSectionFromMenu('security')">
+              🔐 <span data-i18n="password">كلمة السر</span>
+            </button>
+            <button type="button" id="menuItemSeedDemo" class="dropdown-item compact" onclick="seedDemoData()">
+              ⚡ <span data-i18n="seedDemo">تحميل بيانات تجريبية</span>
+            </button>
+            <button type="button" class="dropdown-item compact" onclick="refreshAllData(true)">
+              🔄 <span data-i18n="syncCloud">نسخ للسحابة</span>
+            </button>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item compact" onclick="toggleSiteLanguage()">
+              🌐 <span id="langSwitchLabelStaff">English</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="guestSettingsDropdownWrap" class="dropdown-wrap">
+          <button id="guestSettingsBtn" type="button" class="btn btn-outline btn-xs" onclick="toggleGuestSettingsMenu(event)">
+            ⚙️ <span data-i18n="settings">إعدادات</span>
+          </button>
+          <div id="guestSettingsMenu" class="dropdown-menu hidden" onclick="event.stopPropagation()">
+            <button type="button" class="dropdown-item compact" onclick="refreshAllData(true)">
+              🔄 <span data-i18n="syncCloud">نسخ للسحابة</span>
+            </button>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item compact" onclick="toggleSiteLanguage()">
+              🌐 <span id="langSwitchLabelGuest">English</span>
+            </button>
+          </div>
+        </div>
+
+        <button id="logoutBtn" class="btn btn-danger btn-xs hidden" onclick="logoutUser()" data-i18n="logout">خروج</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- شاشة تسجيل الدخول -->
+    <section id="loginView" class="card login-card">
+      <div class="login-logo-box">
+        <img id="loginLogoImg" class="login-logo-img" alt="شعار المستر فتحي محمد" />
+      </div>
+      <h2 style="margin: 0 0 6px; text-align: center; color: var(--navy);" data-i18n="loginTitle">تسجيل الدخول</h2>
+      <p style="margin: 0 0 18px; text-align: center; color: var(--muted); font-size: 13.5px;" data-i18n="loginSubtitle">
+        أدخل بيانات الدخول الخاصة بك للمتابعة
+      </p>
+
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="usernameInput" data-i18n="userOrCode">اسم المستخدم أو كود الدخول (Username / Code)</label>
+          <input id="usernameInput" type="text" placeholder="Username / Code" required />
+        </div>
+        <div class="form-group">
+          <label for="passwordInput" data-i18n="passwordLabel">كلمة المرور (Password)</label>
+          <input id="passwordInput" type="password" placeholder="••••••" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;" data-i18n="loginBtn">دخول</button>
+      </form>
+    </section>
+
+    <!-- واجهة الطالب -->
+    <section id="studentView" class="hidden">
+      <div class="card">
+        <div class="hero-banner">
+          <div class="welcome-header" style="margin-bottom:0;">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <span id="studentBodyAvatar" class="student-avatar">ST</span>
+              <h2 id="studentWelcome" class="welcome-title" dir="ltr">Welcome, Student</h2>
+            </div>
+            <span id="studentGradeBadge" class="grade-tag">الأول الابتدائي</span>
+          </div>
+        </div>
+
+        <div id="studentNoticesArea"></div>
+
+        <div class="nav-tabs">
+          <button id="tabBtnSchedules" type="button" class="btn btn-primary" onclick="switchStudentTab('schedules')">
+            📅 <span data-i18n="tabSchedules">مواعيد الحصص</span>
+          </button>
+          <button id="tabBtnSheets" type="button" class="btn btn-outline" onclick="switchStudentTab('sheets')">
+            📚 <span data-i18n="tabSheets">الشيتات</span>
+          </button>
+          <button id="tabBtnExams" type="button" class="btn btn-outline" onclick="switchStudentTab('exams')">
+            📝 <span data-i18n="tabExams">الامتحانات الإلكترونية</span>
+          </button>
+          <button id="tabBtnResults" type="button" class="btn btn-outline" onclick="switchStudentTab('results')">
+            🏆 <span data-i18n="tabResults">النتائج والامتحانات السابقة</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="studentSchedulesSection" class="card">
+        <h3 style="margin-top: 0; color: var(--navy);" data-i18n="weeklySchedules">📅 مواعيد حصصك الأسبوعية</h3>
+        <div id="studentSchedulesList">...</div>
+      </div>
+
+      <div id="studentSheetsSection" class="card hidden">
+        <h3 style="margin-top: 0; color: var(--navy);" data-i18n="tabSheets">📚 الشيتات</h3>
+        <div id="studentSheetsList">...</div>
+      </div>
+
+      <div id="studentExamsSection" class="card hidden">
+        <h3 style="margin-top: 0; color: var(--navy);" data-i18n="tabExams">📝 الامتحانات الإلكترونية</h3>
+        <div id="studentExamsList">...</div>
+        <div id="activeExamRunner" class="hidden"></div>
+      </div>
+
+      <div id="studentResultsSection" class="card hidden">
+        <h3 style="margin-top: 0; color: var(--navy);" data-i18n="approvedResults">🏆 النتائج المعتمدة من المستر</h3>
+        <div id="studentPublishedResultsList">...</div>
+
+        <hr style="margin: 20px 0; border: 0; border-top: 1px solid var(--border);" />
+
+        <h3 style="margin-top: 0; color: var(--navy);" data-i18n="pastExams">🕒 الامتحانات السابقة</h3>
+        <div id="studentPastExamsList">...</div>
+      </div>
+    </section>
+
+    <!-- واجهة المستر والسكرتيرة -->
+    <section id="adminView" class="hidden">
+      <div class="card">
+        <div class="hero-banner">
+          <div class="welcome-header" style="margin-bottom:0;">
+            <h2 id="staffPanelTitle" style="margin: 0; color: var(--navy);">المستر: فتحي محمد</h2>
+            <span id="staffRoleBadge" class="grade-tag">المستر</span>
+          </div>
+        </div>
+
+        <div class="admin-actions">
+          <button type="button" id="adminBtnNotices" class="btn btn-primary" onclick="switchAdminSection('notices')">
+            🔔 <span data-i18n="secNotices">التنبيهات والمواعيد</span>
+          </button>
+          <button type="button" id="adminBtnSheets" class="btn btn-outline" onclick="switchAdminSection('sheets')">
+            📄 <span data-i18n="secSheets">الشيتات</span>
+          </button>
+          <button type="button" id="adminBtnExams" class="btn btn-outline" onclick="switchAdminSection('exams')">
+            ✍️ <span data-i18n="secExams">إنشاء وإدارة الامتحانات</span>
+          </button>
+          <button type="button" id="adminBtnStudents" class="btn btn-outline" onclick="switchAdminSection('students')">
+            🎓 <span data-i18n="secStudents">الطلاب</span>
+          </button>
+          <button type="button" id="adminBtnResults" class="btn btn-outline" onclick="switchAdminSection('results')">
+            🏆 <span data-i18n="secResults">النتائج والامتحانات السابقة</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- التنبيهات والمواعيد -->
+      <div id="adminNoticesSection" class="card">
+        <h3 style="margin-top: 0; color: var(--navy);" data-i18n="publishNotice">🔔 نشر تنبيه جديد للطلاب</h3>
+        <form onsubmit="addNotice(event)">
+          <div class="form-group">
+            <label for="noticeGrade" data-i18n="targetGrade">المرحلة / الصف المستهدف</label>
+            <select id="noticeGrade" class="grade-select-all"></select>
+          </div>
+          <div class="form-group">
+            <label for="noticeText" data-i18n="noticeText">نص التنبيه</label>
+            <input id="noticeText" type="text" required />
+          </div>
+          <button type="submit" class="btn btn-primary" data-i18n="publishNow">نشر التنبيه الآن</button>
+        </form>
+
+        <h4 style="margin: 18px 0 8px; color: var(--navy);" data-i18n="currentNotices">التنبيهات الحالية</h4>
+        <div id="adminNoticesList"></div>
+
+        <hr style="margin: 22px 0; border: 0; border-top: 1px solid var(--border);" />
+
+        <h3 style="margin-top: 0; color: var(--navy);" data-i18n="addSchedule">📅 إضافة موعد حصة أسبوعية</h3>
+        <form onsubmit="addSchedule(event)">
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="scheduleGrade" data-i18n="gradeLabel">المرحلة / الصف</label>
+              <select id="scheduleGrade" class="grade-select-all"></select>
+            </div>
+            <div class="form-group">
+              <label for="scheduleText" data-i18n="scheduleTime">الموعد / اليوم والساعة</label>
+              <input id="scheduleText" type="text" required />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-success" data-i18n="addScheduleBtn">إضافة الموعد</button>
+        </form>
+
+        <h4 style="margin: 18px 0 8px; color: var(--navy);" data-i18n="currentSchedules">المواعيد الحالية</h4>
+        <div id="adminSchedulesList"></div>
+      </div>
+
+      <!-- الشيتات -->
+      <div id="adminSheetsSection" class="card hidden">
+        <h3 style="margin-top: 0; color: var(--navy);" data-i18n="addSheet">📄 إضافة شيت جديد</h3>
+        <form onsubmit="addSheet(event)">
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="sheetTitle" data-i18n="sheetTitle">عنوان الشيت</label>
+              <input id="sheetTitle" type="text" required />
+            </div>
+            <div class="form-group">
+              <label for="sheetType" data-i18n="sheetType">نوع الشيت / الملف</label>
+              <select id="sheetType">
+                <option value="pdf">PDF</option>
+                <option value="image">Image</option>
+                <option value="video">Video</option>
+                <option value="audio">Audio</option>
+                <option value="file">File</option>
+                <option value="link">Link</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="sheetGrade" data-i18n="gradeLabel">المرحلة / الصف</label>
+              <select id="sheetGrade" class="grade-select-all"></select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="sheetLink" data-i18n="sheetLinkOrFile">رابط الشيت أو اختيار ملف من الجهاز</label>
+            <div class="input-with-icon">
+              <input id="sheetLink" type="text" required />
+              <button type="button" class="file-icon-btn" onclick="triggerSheetFilePicker()">📁</button>
+              <input id="sheetFilePicker" type="file" accept="*/*" class="hidden" onchange="handleSheetFileSelected(event)" />
+            </div>
+            <small id="sheetPickedFileInfo" style="color: var(--muted); display: block; margin-top: 5px;"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="sheetNotes" data-i18n="sheetNotes">ملاحظات أو شرح مختصر (اختياري)</label>
+            <textarea id="sheetNotes" rows="2"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" data-i18n="saveSheet">حفظ ونشر الشيت</button>
+        </form>
+
+        <h4 style="margin: 22px 0 10px; color: var(--navy);" data-i18n="publishedSheets">الشيتات المنشورة حالياً</h4>
+        <div id="adminSheetsList"></div>
+      </div>
+
+      <!-- إنشاء وإدارة الامتحانات -->
+      <div id="adminExamsSection" class="card hidden">
+        <h3 style="margin-top: 0; color: var(--navy);" data-i18n="createExam">✍️ إنشاء امتحان إلكتروني جديد</h3>
+        <form onsubmit="createExam(event)">
+          <div class="grid-3">
+            <div class="form-group">
+              <label for="examTitle" data-i18n="examTitle">اسم الامتحان</label>
+              <input id="examTitle" type="text" required />
+            </div>
+            <div class="form-group">
+              <label for="examGrade" data-i18n="targetGrade">المرحلة / الصف المستهدف</label>
+              <select id="examGrade" class="grade-select-all"></select>
+            </div>
+            <div class="form-group">
+              <label for="examDuration" data-i18n="examDuration">وقت حل الامتحان (بالدقائق)</label>
+              <input id="examDuration" type="number" min="1" max="300" value="15" required />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="examAvailValue" data-i18n="examAvailDuration">مدة بقاء الامتحان عند الطلاب قبل الحذف التلقائي</label>
+              <input id="examAvailValue" type="number" min="1" max="365" value="24" required />
+            </div>
+            <div class="form-group">
+              <label for="examAvailUnit" data-i18n="examAvailUnit">وحدة مدة البقاء (ساعات أو أيام)</label>
+              <select id="examAvailUnit">
+                <option value="hours" data-i18n="hours">ساعات</option>
+                <option value="days" data-i18n="days">أيام</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="examQuestionsBuilder"></div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+            <button type="button" class="btn btn-outline" onclick="addQuestionBuilderItem()">
+              ➕ <span data-i18n="addQuestion">إضافة سؤال جديد</span>
+            </button>
+            <button type="submit" class="btn btn-success">
+              🚀 <span data-i18n="publishExam">نشر الامتحان للطلاب</span>
+            </button>
+          </div>
+        </form>
+
+        <hr style="margin: 26px 0; border: 0; border-top: 1px solid var(--border);" />
+
+        <h3 style="margin-top: 0; color: var(--navy);" data-i18n="currentExams">📋 الامتحانات الحالية</h3>
+        <div id="adminExamsList">...</div>
+      </div>
+
+      <!-- الطلاب فقط -->
+      <div id="adminStudentsSection" class="card hidden">
+        <h3 style="margin-top: 0; color: var(--navy);" data-i18n="addStudent">إضافة طالب جديد</h3>
+        <form onsubmit="addStudent(event)" style="margin-bottom: 22px;">
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="newStudentCode" data-i18n="studentCode">كود الطالب</label>
+              <input id="newStudentCode" type="text" required />
+            </div>
+            <div class="form-group">
+              <label for="newStudentName" data-i18n="studentName">اسم الطالب</label>
+              <input id="newStudentName" type="text" required />
+            </div>
+            <div class="form-group">
+              <label for="newStudentGrade" data-i18n="gradeLabel">المرحلة / الصف</label>
+              <select id="newStudentGrade" class="grade-select-student"></select>
+            </div>
+            <div class="form-group">
+              <label for="newStudentPass" data-i18n="passwordLabel">كلمة المرور</label>
+              <input id="newStudentPass" type="text" required />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" data-i18n="addStudentBtn">إضافة الطالب للسحابة</button>
+        </form>
+
+        <h3 style="margin-top: 0; color: var(--navy);" data-i18n="studentsList">قائمة الطلاب</h3>
+        <div id="adminStudentsTableWrap" class="table-wrap">...</div>
+      </div>
+
+      <!-- النتائج والامتحانات السابقة -->
+      <div id="adminResultsSection" class="card hidden">
+        <h3 style="margin-top: 0; color: var(--navy);" data-i18n="examGradesTitle">🏆 درجات الامتحانات وإجابات المقالي</h3>
+        <div id="adminResultsTableWrap" class="table-wrap">...</div>
+
+        <hr style="margin: 26px 0; border: 0; border-top: 1px solid var(--border);" />
+
+        <h3 style="margin-top: 0; color: var(--navy);" data-i18n="pastExamsLog">🕒 سجل الامتحانات السابقة والمنتهية</h3>
+        <div id="adminPastExamsWrap">...</div>
+      </div>
+
+      <!-- إدارة السكرتيرة وصلاحياتها -->
+      <div id="adminSecretarySection" class="card hidden">
+        <h3 style="margin-top: 0; color: var(--navy);" data-i18n="secretaryAccountPerms">👩‍💼 حساب السكرتيرة والتحكم في الصلاحيات</h3>
+
+        <div id="secretaryOwnerOnlyBox">
+          <form onsubmit="saveSecretarySettings(event)">
+            <div class="grid-2" style="max-width: 640px;">
+              <div class="form-group">
+                <label for="secretaryUserInput" data-i18n="secretaryUser">اسم مستخدم (يوزر) السكرتيرة</label>
+                <input id="secretaryUserInput" type="text" required />
+              </div>
+              <div class="form-group">
+                <label for="secretaryPassInput" data-i18n="secretaryPass">كلمة مرور السكرتيرة</label>
+                <input id="secretaryPassInput" type="text" required />
+              </div>
+            </div>
+
+            <label style="margin-bottom: 10px;" data-i18n="secretaryPermsLabel">صلاحيات السكرتيرة (فتح / قفل):</label>
+            <div class="perm-grid">
+              <div class="perm-box">
+                <span data-i18n="secNotices">التنبيهات ومواعيد الحصص</span>
+                <input type="checkbox" id="permNotices" />
+              </div>
+              <div class="perm-box">
+                <span data-i18n="secSheets">الشيتات</span>
+                <input type="checkbox" id="permSheets" />
+              </div>
+              <div class="perm-box">
+                <span data-i18n="secExams">إنشاء وإدارة الامتحانات</span>
+                <input type="checkbox" id="permExams" />
+              </div>
+              <div class="perm-box">
+                <span data-i18n="secStudents">الطلاب</span>
+                <input type="checkbox" id="permStudents" />
+              </div>
+              <div class="perm-box">
+                <span data-i18n="secResults">النتائج والامتحانات السابقة</span>
+                <input type="checkbox" id="permResults" />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" data-i18n="saveSecretaryBtn">حفظ إعدادات وصلاحيات السكرتيرة</button>
+          </form>
+        </div>
+
+        <div id="secretaryReadOnlyNotice" class="notice-box hidden">
+          <div class="notice-title" data-i18n="permAlertTitle">تنبيه صلاحيات</div>
+          <div data-i18n="permAlertBody">تعديل بيانات السكرتيرة وصلاحياتها متاح لحساب المستر فقط.</div>
+        </div>
+      </div>
+
+      <!-- إعدادات الحساب وكلمة السر -->
+      <div id="adminSecuritySection" class="card hidden">
+        <h3 id="securityTitle" style="margin-top: 0; color: var(--navy);" data-i18n="editUserPass">🔐 تعديل اسم المستخدم وكلمة المرور</h3>
+        <form onsubmit="changeStaffPassword(event)" style="max-width: 440px;">
+          <div class="form-group">
+            <label for="staffUsernameInput" data-i18n="usernameLabel">اسم المستخدم (Username)</label>
+            <input id="staffUsernameInput" type="text" required />
+          </div>
+          <div class="form-group">
+            <label for="currentStaffPassInput" data-i18n="currentPass">كلمة المرور الحالية</label>
+            <input id="currentStaffPassInput" type="password" required />
+          </div>
+          <div class="form-group">
+            <label for="newStaffPassInput" data-i18n="newPass">كلمة المرور الجديدة</label>
+            <input id="newStaffPassInput" type="password" required />
+          </div>
+          <div class="form-group">
+            <label for="confirmStaffPassInput" data-i18n="confirmPass">تأكيد كلمة المرور الجديدة</label>
+            <input id="confirmStaffPassInput" type="password" required />
+          </div>
+          <button type="submit" class="btn btn-primary" data-i18n="saveAccountBtn">حفظ بيانات الحساب الجديدة</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="examModalBackdrop" class="modal-backdrop hidden" onclick="closeExamModal(event)">
+    <div id="examModalCard" class="modal-card" onclick="event.stopPropagation()"></div>
+  </div>
+
+  <div id="studentProfileModalBackdrop" class="modal-backdrop hidden" onclick="closeStudentProfileModal(event)">
+    <div class="modal-card" style="max-width: 460px;" onclick="event.stopPropagation()">
+      <div class="welcome-header">
+        <h3 style="margin:0; color:var(--navy);" data-i18n="changeNamePhoto">✏️ تغيير الاسم والصورة</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeStudentProfileModal()" data-i18n="close">إغلاق</button>
+      </div>
+
+      <div style="display:flex; flex-direction:column; align-items:center; gap:10px; margin-bottom:16px;">
+        <div id="modalStudentAvatarPreview" class="student-avatar student-avatar-lg">ST</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="triggerStudentAvatarPicker()">
+            📷 <span data-i18n="pickPhoto">اختيار صورة من الجهاز</span>
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="clearStudentAvatarToInitials()">
+            🔤 <span data-i18n="useInitials">استخدام الأحرف الأولى</span>
+          </button>
+        </div>
+        <input id="studentAvatarFileInput" type="file" accept="image/*" class="hidden" onchange="handleStudentAvatarFileChange(event)" />
+      </div>
+
+      <form onsubmit="saveStudentProfile(event)">
+        <div class="form-group">
+          <label for="studentProfileNameInput" data-i18n="studentName">اسم الطالب</label>
+          <input id="studentProfileNameInput" type="text" required />
+        </div>
+        <div style="display:flex; gap:10px; justify-content:flex-end;">
+          <button type="button" class="btn btn-outline" onclick="closeStudentProfileModal()" data-i18n="cancel">إلغاء</button>
+          <button type="submit" class="btn btn-primary" data-i18n="saveChanges">حفظ التعديلات</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      getDocs,
+      getDoc,
+      setDoc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      doc
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const MASTER_LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420">
+      <defs>
+        <linearGradient id="navyGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#14325c"/>
+          <stop offset="100%" stop-color="#081326"/>
+        </linearGradient>
+        <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#f7da7c"/>
+          <stop offset="50%" stop-color="#d4a017"/>
+          <stop offset="100%" stop-color="#9e7208"/>
+        </linearGradient>
+      </defs>
+      <rect width="600" height="420" rx="28" fill="#ffffff"/>
+      <polygon points="300,24 170,74 300,124 430,74" fill="url(#navyGrad)" stroke="url(#goldGrad)" stroke-width="5"/>
+      <path d="M225,98 L225,134 Q300,162 375,134 L375,98" fill="url(#navyGrad)" stroke="url(#goldGrad)" stroke-width="4"/>
+      <line x1="418" y1="78" x2="418" y2="148" stroke="url(#goldGrad)" stroke-width="5"/>
+      <circle cx="418" cy="154" r="9" fill="url(#goldGrad)"/>
+      <circle cx="300" cy="196" r="98" fill="none" stroke="url(#goldGrad)" stroke-width="7"/>
+      <text x="245" y="226" text-anchor="middle" font-family="Georgia, serif" font-size="112" font-weight="900" fill="url(#navyGrad)" stroke="url(#goldGrad)" stroke-width="3">F</text>
+      <text x="355" y="226" text-anchor="middle" font-family="Georgia, serif" font-size="112" font-weight="900" fill="url(#goldGrad)" stroke="url(#navyGrad)" stroke-width="2.5">M</text>
+      <path d="M120,282 Q210,256 300,285 Q390,256 480,282 L480,312 Q390,288 300,314 Q210,288 120,312 Z" fill="#f8fafc" stroke="url(#goldGrad)" stroke-width="4"/>
+      <line x1="300" y1="285" x2="300" y2="314" stroke="url(#goldGrad)" stroke-width="3"/>
+      <rect x="65" y="316" width="470" height="82" rx="16" fill="url(#navyGrad)" stroke="url(#goldGrad)" stroke-width="5"/>
+      <text x="300" y="352" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#f3d27a" letter-spacing="2">MR.</text>
+      <text x="300" y="384" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="900" fill="#ffffff" letter-spacing="1">FATHY MOHAMED ABDELHAMED</text>
+    </svg>`;
+
+    const MASTER_LOGO_URL = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(MASTER_LOGO_SVG);
+
+    const STUDENT_GRADES = [
+      "الأول الابتدائي",
+      "الثاني الابتدائي",
+      "الثالث الابتدائي",
+      "الرابع الابتدائي",
+      "الخامس الابتدائي",
+      "السادس الابتدائي",
+      "الأول الإعدادي",
+      "الثاني الإعدادي",
+      "الثالث الإعدادي",
+      "الأول الثانوي",
+      "الثاني الثانوي",
+      "الثالث الثانوي"
+    ];
+
+    const ALL_GRADES_WITH_ALL = ["كل الصفوف", ...STUDENT_GRADES];
+
+    function populateGradeSelects() {
+      document.querySelectorAll("select.grade-select-student").forEach((sel) => {
+        const prev = sel.value;
+        sel.innerHTML = STUDENT_GRADES.map((g) => `<option value="${g}">${g}</option>`).join("");
+        if (prev && STUDENT_GRADES.includes(prev)) sel.value = prev;
+      });
+
+      document.querySelectorAll("select.grade-select-all").forEach((sel) => {
+        const prev = sel.value;
+        sel.innerHTML = ALL_GRADES_WITH_ALL.map((g) => `<option value="${g}">${g}</option>`).join("");
+        if (prev && ALL_GRADES_WITH_ALL.includes(prev)) sel.value = prev;
+      });
+    }
+
+    const TRANSLATIONS = {
+      ar: {
+        allGrades: "كل الصفوف",
+        settings: "إعدادات",
+        changeNamePhoto: "تغيير الاسم والصورة",
+        syncCloud: "نسخ للسحابة",
+        secretaryPerms: "السكرتيرة والصلاحيات",
+        password: "كلمة السر",
+        seedDemo: "تحميل بيانات تجريبية",
+        logout: "خروج",
+        loginTitle: "تسجيل الدخول",
+        loginSubtitle: "أدخل بيانات الدخول الخاصة بك للمتابعة",
+        userOrCode: "اسم المستخدم أو كود الدخول (Username / Code)",
+        passwordLabel: "كلمة المرور (Password)",
+        loginBtn: "دخول",
+        tabSchedules: "مواعيد الحصص",
+        tabSheets: "الشيتات",
+        tabExams: "الامتحانات الإلكترونية",
+        tabResults: "النتائج والامتحانات السابقة",
+        weeklySchedules: "📅 مواعيد حصصك الأسبوعية",
+        approvedResults: "🏆 النتائج المعتمدة من المستر",
+        pastExams: "🕒 الامتحانات السابقة",
+        secNotices: "التنبيهات والمواعيد",
+        secSheets: "الشيتات",
+        secExams: "إنشاء وإدارة الامتحانات",
+        secStudents: "الطلاب",
+        secResults: "النتائج والامتحانات السابقة",
+        publishNotice: "🔔 نشر تنبيه جديد للطلاب",
+        targetGrade: "المرحلة / الصف المستهدف",
+        noticeText: "نص التنبيه",
+        publishNow: "نشر التنبيه الآن",
+        currentNotices: "التنبيهات الحالية",
+        addSchedule: "📅 إضافة موعد حصة أسبوعية",
+        gradeLabel: "المرحلة / الصف",
+        scheduleTime: "الموعد / اليوم والساعة",
+        addScheduleBtn: "إضافة الموعد",
+        currentSchedules: "المواعيد الحالية",
+        addSheet: "📄 إضافة شيت جديد",
+        sheetTitle: "عنوان الشيت",
+        sheetType: "نوع الشيت / الملف",
+        sheetLinkOrFile: "رابط الشيت أو اختيار ملف من الجهاز",
+        sheetNotes: "ملاحظات أو شرح مختصر (اختياري)",
+        saveSheet: "حفظ ونشر الشيت",
+        publishedSheets: "الشيتات المنشورة حالياً",
+        createExam: "✍️ إنشاء امتحان إلكتروني جديد",
+        examTitle: "اسم الامتحان",
+        examDuration: "وقت حل الامتحان (بالدقائق)",
+        examAvailDuration: "مدة بقاء الامتحان عند الطلاب قبل الحذف التلقائي",
+        examAvailUnit: "وحدة مدة البقاء (ساعات أو أيام)",
+        hours: "ساعات",
+        days: "أيام",
+        addQuestion: "إضافة سؤال جديد",
+        publishExam: "نشر الامتحان للطلاب",
+        currentExams: "📋 الامتحانات الحالية",
+        addStudent: "إضافة طالب جديد",
+        studentCode: "كود الطالب",
+        studentName: "اسم الطالب",
+        addStudentBtn: "إضافة الطالب للسحابة",
+        studentsList: "قائمة الطلاب",
+        examGradesTitle: "🏆 درجات الامتحانات وإجابات المقالي",
+        pastExamsLog: "🕒 سجل الامتحانات السابقة والمنتهية",
+        secretaryAccountPerms: "👩‍💼 حساب السكرتيرة والتحكم في الصلاحيات",
+        secretaryUser: "اسم مستخدم (يوزر) السكرتيرة",
+        secretaryPass: "كلمة مرور السكرتيرة",
+        secretaryPermsLabel: "صلاحيات السكرتيرة (فتح / قفل):",
+        saveSecretaryBtn: "حفظ إعدادات وصلاحيات السكرتيرة",
+        permAlertTitle: "تنبيه صلاحيات",
+        permAlertBody: "تعديل بيانات السكرتيرة وصلاحياتها متاح لحساب المستر فقط.",
+        editUserPass: "🔐 تعديل اسم المستخدم وكلمة المرور",
+        usernameLabel: "اسم المستخدم (Username)",
+        currentPass: "كلمة المرور الحالية",
+        newPass: "كلمة المرور الجديدة",
+        confirmPass: "تأكيد كلمة المرور الجديدة",
+        saveAccountBtn: "حفظ بيانات الحساب الجديدة",
+        close: "إغلاق",
+        pickPhoto: "اختيار صورة من الجهاز",
+        useInitials: "استخدام الأحرف الأولى",
+        cancel: "إلغاء",
+        saveChanges: "حفظ التعديلات",
+        onlineLabel: "🟢 أونلاين",
+        weakLabel: "🟡 ضعيف",
+        offlineLabel: "🔴 مقطوع",
+        langSwitchText: "English",
+        timeSpentLabel: "الوقت المستغرق في الامتحان"
+      },
+      en: {
+        allGrades: "All Grades",
+        settings: "Settings",
+        changeNamePhoto: "Change Name & Photo",
+        syncCloud: "Sync to Cloud",
+        secretaryPerms: "Secretary & Permissions",
+        password: "Password",
+        seedDemo: "Load Demo Data",
+        logout: "Logout",
+        loginTitle: "Sign In",
+        loginSubtitle: "Enter your credentials to continue",
+        userOrCode: "Username or Code",
+        passwordLabel: "Password",
+        loginBtn: "Login",
+        tabSchedules: "Class Schedules",
+        tabSheets: "Sheets",
+        tabExams: "Online Exams",
+        tabResults: "Results & Past Exams",
+        weeklySchedules: "📅 Weekly Class Schedules",
+        approvedResults: "🏆 Approved Results",
+        pastExams: "🕒 Past Exams",
+        secNotices: "Notices & Schedules",
+        secSheets: "Sheets",
+        secExams: "Exams Manager",
+        secStudents: "Students",
+        secResults: "Results & Past Exams",
+        publishNotice: "🔔 Publish New Notice",
+        targetGrade: "Target Grade",
+        noticeText: "Notice Text",
+        publishNow: "Publish Notice",
+        currentNotices: "Current Notices",
+        addSchedule: "📅 Add Weekly Class Schedule",
+        gradeLabel: "Grade",
+        scheduleTime: "Day & Time",
+        addScheduleBtn: "Add Schedule",
+        currentSchedules: "Current Schedules",
+        addSheet: "📄 Add New Sheet",
+        sheetTitle: "Sheet Title",
+        sheetType: "File Type",
+        sheetLinkOrFile: "Link or Pick File from Device",
+        sheetNotes: "Notes (Optional)",
+        saveSheet: "Save & Publish Sheet",
+        publishedSheets: "Published Sheets",
+        createExam: "✍️ Create Online Exam",
+        examTitle: "Exam Title",
+        examDuration: "Duration (Minutes)",
+        examAvailDuration: "Exam Availability Before Auto-Archive",
+        examAvailUnit: "Availability Unit (Hours / Days)",
+        hours: "Hours",
+        days: "Days",
+        addQuestion: "Add Question",
+        publishExam: "Publish Exam",
+        currentExams: "📋 Current Exams",
+        addStudent: "Add New Student",
+        studentCode: "Student Code",
+        studentName: "Student Name",
+        addStudentBtn: "Add Student to Cloud",
+        studentsList: "Students List",
+        examGradesTitle: "🏆 Exam Grades & Essay Answers",
+        pastExamsLog: "🕒 Past & Expired Exams",
+        secretaryAccountPerms: "👩‍💼 Secretary Account & Permissions",
+        secretaryUser: "Secretary Username",
+        secretaryPass: "Secretary Password",
+        secretaryPermsLabel: "Secretary Permissions:",
+        saveSecretaryBtn: "Save Secretary Settings",
+        permAlertTitle: "Permissions Notice",
+        permAlertBody: "Editing secretary settings is restricted to the main account.",
+        editUserPass: "🔐 Update Username & Password",
+        usernameLabel: "Username",
+        currentPass: "Current Password",
+        newPass: "New Password",
+        confirmPass: "Confirm New Password",
+        saveAccountBtn: "Save Account Credentials",
+        close: "Close",
+        pickPhoto: "Pick Photo from Device",
+        useInitials: "Use Initials",
+        cancel: "Cancel",
+        saveChanges: "Save Changes",
+        onlineLabel: "🟢 Online",
+        weakLabel: "🟡 Weak",
+        offlineLabel: "🔴 Offline",
+        langSwitchText: "العربية",
+        timeSpentLabel: "Time Spent in Exam"
+      }
+    };
+
+    function applyLogoAssets() {
+      const headerLogo = document.getElementById("headerLogoImg");
+      const loginLogo = document.getElementById("loginLogoImg");
+      const watermark = document.getElementById("pageWatermark");
+
+      if (headerLogo) headerLogo.src = MASTER_LOGO_URL;
+      if (loginLogo) loginLogo.src = MASTER_LOGO_URL;
+      if (watermark) watermark.style.backgroundImage = `url("${MASTER_LOGO_URL}")`;
+    }
+
+    function updateWatermarkVisibility() {
+      const watermark = document.getElementById("pageWatermark");
+      if (!watermark) return;
+      watermark.classList.toggle("hidden", !state.currentUser);
+    }
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyA_demo_or_project_key",
+      authDomain: "mr-fathy-platform.firebaseapp.com",
+      projectId: "mr-fathy-platform",
+      storageBucket: "mr-fathy-platform.appspot.com",
+      messagingSenderId: "000000000000",
+      appId: "1:000000000000:web:0000000000000000"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const state = {
+      lang: "ar",
+      networkQuality: "online",
+      currentUser: null,
+      studentTab: "schedules",
+      adminSection: "notices",
+      adminUsername: "admin",
+      adminPassword: "1234",
+      secretaryConfig: {
+        username: "secretary",
+        password: "222",
+        permissions: {
+          notices: true,
+          sheets: true,
+          exams: false,
+          students: true,
+          results: true
+        }
+      },
+      students: [],
+      notices: [],
+      schedules: [],
+      sheets: [],
+      exams: [],
+      pastExams: [],
+      results: [],
+      examTimerInterval: null,
+      activeExamState: null,
+      pickedSheetDataUrl: "",
+      draftStudentAvatar: ""
+    };
+
+    function t(key) {
+      return TRANSLATIONS[state.lang]?.[key] || TRANSLATIONS.ar[key] || key;
+    }
+
+    function formatDurationHuman(seconds) {
+      const safe = Math.max(0, Math.round(Number(seconds) || 0));
+      const mins = Math.floor(safe / 60);
+      const secs = safe % 60;
+      if (state.lang === "en") {
+        if (mins === 0) return `${secs}s`;
+        return `${mins}m ${secs}s`;
+      }
+      if (mins === 0) return `${secs} ثانية`;
+      if (secs === 0) return `${mins} دقيقة`;
+      return `${mins} دقيقة و ${secs} ثانية`;
+    }
+
+    function updateNetworkPillUI() {
+      const el = document.getElementById("connStatus");
+      if (!el) return;
+
+      if (!navigator.onLine || state.networkQuality === "offline") {
+        el.textContent = t("offlineLabel");
+        el.className = "net-pill offline";
+        return;
+      }
+
+      if (state.networkQuality === "weak") {
+        el.textContent = t("weakLabel");
+        el.className = "net-pill weak";
+        return;
+      }
+
+      el.textContent = t("onlineLabel");
+      el.className = "net-pill online";
+    }
+
+    function detectConnectionSpeed() {
+      if (!navigator.onLine) {
+        state.networkQuality = "offline";
+        updateNetworkPillUI();
+        return;
+      }
+
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if (conn) {
+        const eff = String(conn.effectiveType || "").toLowerCase();
+        const rtt = Number(conn.rtt || 0);
+        const downlink = Number(conn.downlink || 10);
+        if (eff === "slow-2g" || eff === "2g" || rtt > 600 || downlink < 0.7) {
+          state.networkQuality = "weak";
+        } else {
+          state.networkQuality = "online";
+        }
+      } else {
+        state.networkQuality = "online";
+      }
+      updateNetworkPillUI();
+    }
+
+    window.addEventListener("online", () => {
+      detectConnectionSpeed();
+      refreshAllData(false);
+    });
+    window.addEventListener("offline", () => {
+      state.networkQuality = "offline";
+      updateNetworkPillUI();
+    });
+
+    function applyLanguageUI() {
+      const isEn = state.lang === "en";
+      document.documentElement.lang = isEn ? "en" : "ar";
+      document.documentElement.dir = isEn ? "ltr" : "rtl";
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (key) el.textContent = t(key);
+      });
+
+      ["langSwitchLabelStudent", "langSwitchLabelStaff", "langSwitchLabelGuest"].forEach((id) => {
+        const node = document.getElementById(id);
+        if (node) node.textContent = t("langSwitchText");
+      });
+
+      updateNetworkPillUI();
+
+      if (state.currentUser?.role === "student") {
+        renderStudentDashboard();
+      } else if (state.currentUser) {
+        renderAdminListsAndTables();
+      }
+    }
+
+    function toggleSiteLanguage() {
+      closeAllDropdowns();
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      applyLanguageUI();
+    }
+
+    function closeAllDropdowns() {
+      ["studentSettingsMenu", "staffSettingsMenu", "guestSettingsMenu"].forEach((id) => {
+        const m = document.getElementById(id);
+        if (m) m.classList.add("hidden");
+      });
+    }
+
+    document.addEventListener("click", () => {
+      closeAllDropdowns();
+    });
+
+    function toggleDropdownById(targetMenuId, e) {
+      e.stopPropagation();
+      ["studentSettingsMenu", "staffSettingsMenu", "guestSettingsMenu"].forEach((id) => {
+        const m = document.getElementById(id);
+        if (!m) return;
+        if (id === targetMenuId) m.classList.toggle("hidden");
+        else m.classList.add("hidden");
+      });
+    }
+
+    function toggleStudentSettingsMenu(e) {
+      toggleDropdownById("studentSettingsMenu", e);
+    }
+
+    function toggleStaffSettingsMenu(e) {
+      toggleDropdownById("staffSettingsMenu", e);
+    }
+
+    function toggleGuestSettingsMenu(e) {
+      toggleDropdownById("guestSettingsMenu", e);
+    }
+
+    function openStaffSectionFromMenu(sectionKey) {
+      closeAllDropdowns();
+      switchAdminSection(sectionKey);
+    }
+
+    function getStudentInitials(fullName) {
+      const clean = String(fullName || "").trim().replace(/\s+/g, " ");
+      if (!clean) return "ط";
+      const parts = clean.split(" ");
+      if (parts.length === 1) {
+        return Array.from(parts[0])[0] || "ط";
+      }
+      const firstChar = Array.from(parts[0])[0] || "";
+      const secondChar = Array.from(parts[1])[0] || "";
+      return `${firstChar}${secondChar}` || "ط";
+    }
+
+    function renderAvatarElement(el, name, avatarDataUrl) {
+      if (!el) return;
+      if (avatarDataUrl && (avatarDataUrl.startsWith("data:image/") || avatarDataUrl.startsWith("http"))) {
+        el.innerHTML = `<img src="${avatarDataUrl}" alt="${name || "الطالب"}" style="width:100%; height:100%; object-fit:cover; border-radius:50%; display:block;" />`;
+        el.style.background = "transparent";
+      } else {
+        el.textContent = getStudentInitials(name);
+        el.style.background = "linear-gradient(135deg, var(--gold-light), var(--gold))";
+      }
+    }
+
+    function matchesGrade(itemGrade, studentGrade) {
+      if (!itemGrade) return true;
+      const g = String(itemGrade).trim();
+      const s = String(studentGrade || "").trim();
+      return g === "كل الصفوف" || g === "الكل (جميع المراحل)" || g === "الكل" || g === s;
+    }
+
+    function hasStaffPermission(permKey) {
+      if (!state.currentUser) return false;
+      if (state.currentUser.role === "admin") return true;
+      if (state.currentUser.role === "secretary") {
+        if (permKey === "security" || permKey === "secretary") return true;
+        return Boolean(state.secretaryConfig.permissions?.[permKey]);
+      }
+      return false;
+    }
+
+    function getExamExpiryTimestamp(exam) {
+      const created = Number(exam.availableFrom || exam.createdAt || Date.now());
+      const val = Math.max(1, Number(exam.availValue) || 24);
+      const unit = exam.availUnit === "days" ? "days" : "hours";
+      const msPerUnit = unit === "days" ? 24 * 60 * 60 * 1000 : 60 * 60 * 1000;
+      return created + val * msPerUnit;
+    }
+
+    function formatAvailLabel(exam) {
+      const val = Math.max(1, Number(exam.availValue) || 24);
+      const unitLabel = exam.availUnit === "days" ? (val === 1 ? "يوم" : "أيام") : (val === 1 ? "ساعة" : "ساعات");
+      return `${val} ${unitLabel}`;
+    }
+
+    async function expireOutdatedExams() {
+      const now = Date.now();
+      const activeList = [];
+      const expiredNow = [];
+
+      for (const ex of state.exams) {
+        const expiry = getExamExpiryTimestamp(ex);
+        if (now >= expiry) {
+          expiredNow.push({
+            ...ex,
+            expiredAt: new Date(expiry).toISOString(),
+            archivedAt: new Date().toISOString()
+          });
+        } else {
+          activeList.push(ex);
+        }
+      }
+
+      if (!expiredNow.length) return;
+
+      state.exams = activeList;
+
+      for (const exp of expiredNow) {
+        const alreadyInPast = state.pastExams.some((p) => String(p.id) === String(exp.id));
+        if (!alreadyInPast) {
+          state.pastExams.unshift(exp);
+          try {
+            await setDoc(doc(db, "pastExams", String(exp.id)), exp);
+          } catch (err) {
+            console.warn("Failed archiving expired exam:", err);
+          }
+        }
+        try {
+          await deleteDoc(doc(db, "exams", String(exp.id)));
+        } catch (err) {
+          console.warn("Failed deleting expired active exam:", err);
+        }
+      }
+    }
+
+    async function loadSettingsFromCloud() {
+      if (!navigator.onLine) {
+        state.networkQuality = "offline";
+        updateNetworkPillUI();
+        return;
+      }
+
+      const startTs = performance.now();
+      try {
+        const adminSnap = await getDoc(doc(db, "settings", "admin"));
+        if (adminSnap.exists()) {
+          const d = adminSnap.data();
+          if (d.username) state.adminUsername = String(d.username);
+          if (d.password) state.adminPassword = String(d.password);
+        }
+
+        const secSnap = await getDoc(doc(db, "settings", "secretary"));
+        if (secSnap.exists()) {
+          const d = secSnap.data();
+          state.secretaryConfig = {
+            username: d.username ? String(d.username) : "secretary",
+            password: d.password ? String(d.password) : "222",
+            permissions: {
+              notices: d.permissions?.notices !== undefined ? Boolean(d.permissions.notices) : true,
+              sheets: d.permissions?.sheets !== undefined ? Boolean(d.permissions.sheets) : true,
+              exams: d.permissions?.exams !== undefined ? Boolean(d.permissions.exams) : false,
+              students: d.permissions?.students !== undefined ? Boolean(d.permissions.students) : true,
+              results: d.permissions?.results !== undefined ? Boolean(d.permissions.results) : true
+            }
+          };
+        }
+
+        const elapsed = performance.now() - startTs;
+        state.networkQuality = elapsed > 1800 ? "weak" : "online";
+        updateNetworkPillUI();
+      } catch (err) {
+        console.warn("Settings load fallback:", err);
+        state.networkQuality = navigator.onLine ? "weak" : "offline";
+        updateNetworkPillUI();
+      }
+    }
+
+    async function loadCollectionSafe(colName, fallbackArr) {
+      if (!navigator.onLine) {
+        state.networkQuality = "offline";
+        updateNetworkPillUI();
+        return fallbackArr;
+      }
+
+      const startTs = performance.now();
+      try {
+        const snap = await getDocs(collection(db, colName));
+        const items = [];
+        snap.forEach((d) => items.push({ id: d.id, ...d.data() }));
+        const elapsed = performance.now() - startTs;
+        if (elapsed > 1800) state.networkQuality = "weak";
+        updateNetworkPillUI();
+        return items;
+      } catch (err) {
+        console.warn("Firestore read fallback for", colName, err);
+        state.networkQuality = navigator.onLine ? "weak" : "offline";
+        updateNetworkPillUI();
+        return fallbackArr;
+      }
+    }
+
+    async function refreshAllData(showToast = false) {
+      closeAllDropdowns();
+      detectConnectionSpeed();
+      await loadSettingsFromCloud();
+      state.students = await loadCollectionSafe("students", state.students);
+      state.notices = await loadCollectionSafe("notices", state.notices);
+      state.schedules = await loadCollectionSafe("schedules", state.schedules);
+      state.sheets = await loadCollectionSafe("sheets", state.sheets);
+      state.exams = await loadCollectionSafe("exams", state.exams);
+      state.pastExams = await loadCollectionSafe("pastExams", state.pastExams);
+      state.results = await loadCollectionSafe("results", state.results);
+
+      await expireOutdatedExams();
+
+      if (state.currentUser?.role === "student") {
+        const currentSt = state.students.find(
+          (s) => String(s.code || "").toLowerCase() === String(state.currentUser.code).toLowerCase()
+        );
+        if (currentSt) {
+          if (currentSt.isActive === false) {
+            alert("تم إيقاف هذا الكود مؤقتاً. يرجى التواصل مع إدارة المنصة.");
+            logoutUser();
+            return;
+          }
+          state.currentUser.name = currentSt.name || state.currentUser.name;
+          state.currentUser.grade = currentSt.grade || state.currentUser.grade;
+          state.currentUser.avatar = currentSt.avatar || state.currentUser.avatar || "";
+        }
+        renderStudentDashboard();
+      } else if (state.currentUser?.role === "admin" || state.currentUser?.role === "secretary") {
+        applyStaffPermissionsUI();
+        renderAdminListsAndTables();
+      }
+
+      if (showToast) {
+        alert(state.lang === "en" ? "Synced to cloud successfully." : "تم النسخ للسحابة وتحديث البيانات بنجاح.");
+      }
+    }
+
+    function clearExamTimer() {
+      if (state.examTimerInterval) {
+        clearInterval(state.examTimerInterval);
+        state.examTimerInterval = null;
+      }
+      state.activeExamState = null;
+    }
+
+    function applySessionUI() {
+      const loginView = document.getElementById("loginView");
+      const studentView = document.getElementById("studentView");
+      const adminView = document.getElementById("adminView");
+      const studentProfileBadge = document.getElementById("studentProfileBadge");
+      const studentSettingsWrap = document.getElementById("studentSettingsDropdownWrap");
+      const staffSettingsWrap = document.getElementById("staffSettingsDropdownWrap");
+      const guestSettingsWrap = document.getElementById("guestSettingsDropdownWrap");
+      const logoutBtn = document.getElementById("logoutBtn");
+
+      closeAllDropdowns();
+
+      if (!state.currentUser) {
+        clearExamTimer();
+        loginView.classList.remove("hidden");
+        studentView.classList.add("hidden");
+        adminView.classList.add("hidden");
+        studentProfileBadge.classList.add("hidden");
+        studentSettingsWrap.classList.add("hidden");
+        staffSettingsWrap.classList.add("hidden");
+        guestSettingsWrap.classList.remove("hidden");
+        logoutBtn.classList.add("hidden");
+        updateWatermarkVisibility();
+        return;
+      }
+
+      loginView.classList.add("hidden");
+      guestSettingsWrap.classList.add("hidden");
+      logoutBtn.classList.remove("hidden");
+      updateWatermarkVisibility();
+
+      if (state.currentUser.role === "admin" || state.currentUser.role === "secretary") {
+        const isAdmin = state.currentUser.role === "admin";
+        document.getElementById("staffPanelTitle").textContent = isAdmin
+          ? (state.lang === "en" ? "Mr. Fathy Mohamed" : "المستر: فتحي محمد")
+          : (state.lang === "en" ? "Secretary" : "السكرتيرة");
+        document.getElementById("staffRoleBadge").textContent = isAdmin
+          ? (state.lang === "en" ? "Mr." : "المستر")
+          : (state.lang === "en" ? "Secretary" : "السكرتيرة");
+
+        const seedMenuItem = document.getElementById("menuItemSeedDemo");
+        if (seedMenuItem) seedMenuItem.classList.toggle("hidden", !isAdmin);
+
+        studentProfileBadge.classList.add("hidden");
+        studentSettingsWrap.classList.add("hidden");
+        staffSettingsWrap.classList.remove("hidden");
+
+        studentView.classList.add("hidden");
+        adminView.classList.remove("hidden");
+        applyStaffPermissionsUI();
+        ensureQuestionBuilderInitialized();
+        renderAdminListsAndTables();
+      } else {
+        studentProfileBadge.classList.remove("hidden");
+        studentSettingsWrap.classList.remove("hidden");
+        staffSettingsWrap.classList.add("hidden");
+
+        adminView.classList.add("hidden");
+        studentView.classList.remove("hidden");
+        switchStudentTab(state.studentTab || "schedules");
+        renderStudentDashboard();
+      }
+    }
+
+    function applyStaffPermissionsUI() {
+      const isAdmin = state.currentUser?.role === "admin";
+      const secMap = [
+        { key: "notices", btnId: "adminBtnNotices" },
+        { key: "sheets", btnId: "adminBtnSheets" },
+        { key: "exams", btnId: "adminBtnExams" },
+        { key: "students", btnId: "adminBtnStudents" },
+        { key: "results", btnId: "adminBtnResults" }
+      ];
+
+      let firstAllowed = null;
+      secMap.forEach((item) => {
+        const btn = document.getElementById(item.btnId);
+        const allowed = hasStaffPermission(item.key);
+        if (btn) btn.classList.toggle("hidden", !allowed);
+        if (allowed && !firstAllowed) {
+          firstAllowed = item.key;
+        }
+      });
+
+      const menuSec = document.getElementById("menuItemSecretary");
+      if (menuSec) menuSec.classList.toggle("hidden", !isAdmin);
+
+      if (!firstAllowed) firstAllowed = "security";
+
+      if (!hasStaffPermission(state.adminSection)) {
+        state.adminSection = firstAllowed;
+      }
+
+      document.getElementById("secretaryOwnerOnlyBox").classList.toggle("hidden", !isAdmin);
+      document.getElementById("secretaryReadOnlyNotice").classList.toggle("hidden", isAdmin);
+
+      if (isAdmin) {
+        document.getElementById("secretaryUserInput").value = state.secretaryConfig.username || "secretary";
+        document.getElementById("secretaryPassInput").value = state.secretaryConfig.password || "222";
+        document.getElementById("permNotices").checked = Boolean(state.secretaryConfig.permissions?.notices);
+        document.getElementById("permSheets").checked = Boolean(state.secretaryConfig.permissions?.sheets);
+        document.getElementById("permExams").checked = Boolean(state.secretaryConfig.permissions?.exams);
+        document.getElementById("permStudents").checked = Boolean(state.secretaryConfig.permissions?.students);
+        document.getElementById("permResults").checked = Boolean(state.secretaryConfig.permissions?.results);
+      }
+
+      const staffUserInput = document.getElementById("staffUsernameInput");
+      if (staffUserInput) {
+        staffUserInput.value = isAdmin
+          ? (state.adminUsername || "admin")
+          : (state.secretaryConfig.username || "secretary");
+      }
+
+      switchAdminSection(state.adminSection);
+    }
+
+    function openStudentProfileModal() {
+      closeAllDropdowns();
+      if (!state.currentUser || state.currentUser.role !== "student") return;
+      state.draftStudentAvatar = state.currentUser.avatar || "";
+      const nameInput = document.getElementById("studentProfileNameInput");
+      if (nameInput) nameInput.value = state.currentUser.name || "";
+      renderAvatarElement(
+        document.getElementById("modalStudentAvatarPreview"),
+        state.currentUser.name || "",
+        state.draftStudentAvatar
+      );
+      document.getElementById("studentProfileModalBackdrop").classList.remove("hidden");
+    }
+
+    function closeStudentProfileModal(e) {
+      if (e && e.target && e.target.id !== "studentProfileModalBackdrop") return;
+      document.getElementById("studentProfileModalBackdrop").classList.add("hidden");
+    }
+
+    function triggerStudentAvatarPicker() {
+      const inp = document.getElementById("studentAvatarFileInput");
+      if (inp) inp.click();
+    }
+
+    function handleStudentAvatarFileChange(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        alert("يرجى اختيار ملف صورة صالح.");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = String(reader.result || "");
+        state.draftStudentAvatar = dataUrl;
+        const currentName = document.getElementById("studentProfileNameInput")?.value || state.currentUser?.name || "";
+        renderAvatarElement(
+          document.getElementById("modalStudentAvatarPreview"),
+          currentName,
+          state.draftStudentAvatar
+        );
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearStudentAvatarToInitials() {
+      state.draftStudentAvatar = "";
+      const inp = document.getElementById("studentAvatarFileInput");
+      if (inp) inp.value = "";
+      const currentName = document.getElementById("studentProfileNameInput")?.value || state.currentUser?.name || "";
+      renderAvatarElement(
+        document.getElementById("modalStudentAvatarPreview"),
+        currentName,
+        ""
+      );
+    }
+
+    async function saveStudentProfile(e) {
+      e.preventDefault();
+      if (!state.currentUser || state.currentUser.role !== "student") return;
+      const nextName = document.getElementById("studentProfileNameInput").value.trim();
+      if (!nextName) return;
+
+      const nextAvatar = state.draftStudentAvatar || "";
+      state.currentUser.name = nextName;
+      state.currentUser.avatar = nextAvatar;
+
+      const idx = state.students.findIndex(
+        (s) => String(s.code) === String(state.currentUser.code)
+      );
+      if (idx >= 0) {
+        state.students[idx].name = nextName;
+        state.students[idx].avatar = nextAvatar;
+      }
+
+      try {
+        const docId = idx >= 0 && state.students[idx].id ? state.students[idx].id : state.currentUser.code;
+        await updateDoc(doc(db, "students", String(docId)), {
+          name: nextName,
+          avatar: nextAvatar
+        });
+      } catch (err) {
+        console.warn("Could not update student profile in cloud:", err);
+      }
+
+      closeStudentProfileModal();
+      renderStudentDashboard();
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const loginId = document.getElementById("usernameInput").value.trim();
+      const pass = document.getElementById("passwordInput").value.trim();
+
+      await loadSettingsFromCloud();
+
+      if (loginId.toLowerCase() === String(state.adminUsername || "admin").trim().toLowerCase()) {
+        if (pass === String(state.adminPassword)) {
+          state.currentUser = {
+            role: "admin",
+            code: state.adminUsername,
+            name: "فتحي محمد",
+            grade: "كل الصفوف"
+          };
+          await refreshAllData(false);
+          applySessionUI();
+        } else {
+          alert("بيانات الدخول غير صحيحة.");
+        }
+        return;
+      }
+
+      if (loginId.toLowerCase() === String(state.secretaryConfig.username || "secretary").trim().toLowerCase()) {
+        if (pass === String(state.secretaryConfig.password)) {
+          state.currentUser = {
+            role: "secretary",
+            code: state.secretaryConfig.username,
+            name: "السكرتيرة",
+            grade: "كل الصفوف"
+          };
+          await refreshAllData(false);
+          applySessionUI();
+        } else {
+          alert("بيانات الدخول غير صحيحة.");
+        }
+        return;
+      }
+
+      if (!state.students.length) {
+        state.students = await loadCollectionSafe("students", []);
+      }
+
+      const found = state.students.find(
+        (s) => String(s.code || "").trim().toLowerCase() === loginId.toLowerCase()
+      );
+
+      if (!found) {
+        alert("بيانات الدخول غير صحيحة. تأكد من اسم المستخدم أو الكود وكلمة المرور.");
+        return;
+      }
+
+      if (found.isActive === false) {
+        alert("هذا الكود موقوف حالياً. يرجى مراجعة المستر.");
+        return;
+      }
+
+      if (String(found.password || "").trim() !== pass) {
+        alert("بيانات الدخول غير صحيحة. تأكد من اسم المستخدم أو الكود وكلمة المرور.");
+        return;
+      }
+
+      state.currentUser = {
+        role: "student",
+        code: found.code,
+        name: found.name,
+        grade: found.grade || "الأول الابتدائي",
+        avatar: found.avatar || ""
+      };
+
+      await refreshAllData(false);
+      applySessionUI();
+    }
+
+    function logoutUser() {
+      clearExamTimer();
+      state.currentUser = null;
+      document.getElementById("loginForm").reset();
+      applySessionUI();
+    }
+
+    function switchStudentTab(tabName) {
+      state.studentTab = tabName;
+
+      const tabs = {
+        schedules: {
+          btn: document.getElementById("tabBtnSchedules"),
+          sec: document.getElementById("studentSchedulesSection")
+        },
+        sheets: {
+          btn: document.getElementById("tabBtnSheets"),
+          sec: document.getElementById("studentSheetsSection")
+        },
+        exams: {
+          btn: document.getElementById("tabBtnExams"),
+          sec: document.getElementById("studentExamsSection")
+        },
+        results: {
+          btn: document.getElementById("tabBtnResults"),
+          sec: document.getElementById("studentResultsSection")
+        }
+      };
+
+      Object.entries(tabs).forEach(([key, obj]) => {
+        if (!obj.btn || !obj.sec) return;
+        const active = key === tabName;
+        obj.sec.classList.toggle("hidden", !active);
+        obj.btn.className = active ? "btn btn-primary" : "btn btn-outline";
+      });
+
+      if (tabName !== "exams") {
+        clearExamTimer();
+        const runner = document.getElementById("activeExamRunner");
+        if (runner) runner.classList.add("hidden");
+      }
+
+      renderStudentDashboard();
+    }
+
+    function getEmbedMediaHtml(item) {
+      const link = String(item.link || "").trim();
+      const type = item.mediaType || "link";
+      if (!link) return "";
+
+      if (type === "image" || link.startsWith("data:image/")) {
+        return `
+          <div class="media-preview">
+            <img src="${link}" alt="${item.title || "صورة"}" loading="lazy" />
+          </div>
+        `;
+      }
+
+      if (type === "video" || link.startsWith("data:video/")) {
+        const ytMatch = link.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+        if (ytMatch) {
+          return `
+            <div class="media-preview">
+              <iframe src="https://www.youtube.com/embed/${ytMatch[1]}" allowfullscreen></iframe>
+            </div>
+          `;
+        }
+        return `
+          <div class="media-preview">
+            <video controls src="${link}"></video>
+          </div>
+        `;
+      }
+
+      if (type === "audio" || link.startsWith("data:audio/")) {
+        return `
+          <div class="media-preview" style="background:#f8fafc;">
+            <audio controls src="${link}"></audio>
+          </div>
+        `;
+      }
+
+      if (type === "pdf" || link.startsWith("data:application/pdf")) {
+        const driveMatch = link.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+        const previewUrl = driveMatch ? `https://drive.google.com/file/d/${driveMatch[1]}/preview` : link;
+        return `
+          <div class="media-preview">
+            <iframe src="${previewUrl}"></iframe>
+          </div>
+        `;
+      }
+
+      return "";
+    }
+
+    function getMediaTypeLabel(type) {
+      if (type === "pdf") return "PDF";
+      if (type === "image") return "Image";
+      if (type === "video") return "Video";
+      if (type === "audio") return "Audio";
+      if (type === "file") return "File";
+      return "Link";
+    }
+
+    function triggerSheetFilePicker() {
+      const picker = document.getElementById("sheetFilePicker");
+      if (picker) picker.click();
+    }
+
+    function handleSheetFileSelected(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+
+      const infoEl = document.getElementById("sheetPickedFileInfo");
+      const linkInput = document.getElementById("sheetLink");
+      const typeSelect = document.getElementById("sheetType");
+      const titleInput = document.getElementById("sheetTitle");
+
+      if (!titleInput.value.trim()) {
+        titleInput.value = file.name.replace(/\.[^/.]+$/, "");
+      }
+
+      if (file.type.startsWith("video/")) typeSelect.value = "video";
+      else if (file.type.startsWith("audio/")) typeSelect.value = "audio";
+      else if (file.type.startsWith("image/")) typeSelect.value = "image";
+      else if (file.type === "application/pdf") typeSelect.value = "pdf";
+      else typeSelect.value = "file";
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const resultStr = String(reader.result || "");
+        state.pickedSheetDataUrl = resultStr;
+        linkInput.value = resultStr.length > 750000 ? file.name : resultStr;
+        if (infoEl) {
+          infoEl.textContent = `${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderStudentDashboard() {
+      if (!state.currentUser || state.currentUser.role !== "student") return;
+
+      const studentName = state.currentUser.name || "Student";
+      const studentGrade = state.currentUser.grade || "الأول الابتدائي";
+      const studentAvatar = state.currentUser.avatar || "";
+
+      document.getElementById("studentHeaderName").textContent = studentName;
+      renderAvatarElement(document.getElementById("studentHeaderAvatar"), studentName, studentAvatar);
+      renderAvatarElement(document.getElementById("studentBodyAvatar"), studentName, studentAvatar);
+
+      document.getElementById("studentWelcome").textContent = `Welcome, ${studentName}`;
+      document.getElementById("studentGradeBadge").textContent = studentGrade;
+
+      const noticesWrap = document.getElementById("studentNoticesArea");
+      const filteredNotices = state.notices.filter((n) => matchesGrade(n.grade, studentGrade));
+      if (!filteredNotices.length) {
+        noticesWrap.innerHTML = `<div class="notice-box"><div class="notice-title">🔔</div><div>—</div></div>`;
+      } else {
+        noticesWrap.innerHTML = filteredNotices
+          .map((n) => `
+            <div class="notice-box">
+              <div class="notice-title">🔔 (${n.grade || t("allGrades")}):</div>
+              <div>${n.text || ""}</div>
+            </div>
+          `)
+          .join("");
+      }
+
+      const schedulesWrap = document.getElementById("studentSchedulesList");
+      const filteredSchedules = state.schedules.filter((sc) => matchesGrade(sc.grade, studentGrade));
+      if (!filteredSchedules.length) {
+        schedulesWrap.innerHTML = `<p style="color: var(--muted);">—</p>`;
+      } else {
+        schedulesWrap.innerHTML = filteredSchedules
+          .map((sc) => `
+            <div class="item-card">
+              <div class="item-title">🕒 ${sc.scheduleText || sc.time || ""}</div>
+              <div class="item-meta">${sc.grade || ""}</div>
+            </div>
+          `)
+          .join("");
+      }
+
+      const sheetsWrap = document.getElementById("studentSheetsList");
+      const filteredSheets = state.sheets.filter((sh) => matchesGrade(sh.grade, studentGrade));
+      if (!filteredSheets.length) {
+        sheetsWrap.innerHTML = `<p style="color: var(--muted);">—</p>`;
+      } else {
+        sheetsWrap.innerHTML = filteredSheets
+          .map((sh) => {
+            const typeLabel = getMediaTypeLabel(sh.mediaType);
+            const hasHref = sh.link && (sh.link.startsWith("http") || sh.link.startsWith("data:") || sh.link.startsWith("./"));
+            return `
+              <div class="item-card">
+                <div class="item-title">📌 ${sh.title || ""} <span class="badge-active">${typeLabel}</span></div>
+                <div class="item-meta">${sh.grade || ""} ${sh.notes ? "• " + sh.notes : ""} ${sh.fileName ? "• " + sh.fileName : ""}</div>
+                ${hasHref ? `<a href="${sh.link}" target="_blank" rel="noopener noreferrer" download="${sh.fileName || ""}" class="btn btn-primary btn-sm">Open</a>` : ""}
+                ${getEmbedMediaHtml(sh)}
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      const now = Date.now();
+      const examsWrap = document.getElementById("studentExamsList");
+      const filteredExams = state.exams.filter(
+        (ex) => matchesGrade(ex.grade, studentGrade) && now < getExamExpiryTimestamp(ex)
+      );
+      if (!filteredExams.length) {
+        examsWrap.innerHTML = `<p style="color: var(--muted);">—</p>`;
+      } else {
+        examsWrap.innerHTML = filteredExams
+          .map((ex) => {
+            const alreadySubmitted = state.results.some(
+              (r) => String(r.studentCode) === String(state.currentUser.code) && String(r.examId) === String(ex.id)
+            );
+            const qCount = Array.isArray(ex.questions) ? ex.questions.length : 0;
+            const duration = Number(ex.durationMinutes) || 15;
+            const availText = formatAvailLabel(ex);
+
+            if (alreadySubmitted) {
+              return `
+                <div class="item-card">
+                  <div class="item-title">📝 ${ex.title || ""}</div>
+                  <div class="item-meta">${ex.grade || ""} • ${qCount} • ${availText}</div>
+                  <div class="badge-active">✓</div>
+                </div>
+              `;
+            }
+
+            return `
+              <div class="item-card">
+                <div class="item-title">📝 ${ex.title || ""}</div>
+                <div class="item-meta">${ex.grade || ""} • ${qCount} • ${duration}m • ${availText}</div>
+                <button type="button" class="btn btn-gold" onclick="startExam('${ex.id}')">${state.lang === "en" ? "Start Exam" : "بدء الامتحان"}</button>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      const publishedWrap = document.getElementById("studentPublishedResultsList");
+      const myPublishedResults = state.results.filter(
+        (r) => String(r.studentCode) === String(state.currentUser.code) && r.published === true
+      );
+      if (!myPublishedResults.length) {
+        publishedWrap.innerHTML = `<p style="color: var(--muted);">—</p>`;
+      } else {
+        publishedWrap.innerHTML = myPublishedResults
+          .map((r) => `
+            <div class="score-banner">
+              🏆 ${r.examTitle || ""} — ${r.score} / ${r.total}
+            </div>
+          `)
+          .join("");
+      }
+
+      const pastExamsWrap = document.getElementById("studentPastExamsList");
+      const myPastExams = state.pastExams.filter((ex) => matchesGrade(ex.grade, studentGrade));
+      if (!myPastExams.length) {
+        pastExamsWrap.innerHTML = `<p style="color: var(--muted);">—</p>`;
+      } else {
+        pastExamsWrap.innerHTML = myPastExams
+          .map((ex) => {
+            const qCount = Array.isArray(ex.questions) ? ex.questions.length : 0;
+            return `
+              <div class="item-card">
+                <div class="item-title">🕒 ${ex.title || ""}</div>
+                <div class="item-meta">${ex.grade || ""} • ${qCount} • ${Number(ex.durationMinutes) || 15}m</div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+    }
+
+    function formatRemainingTime(totalSeconds) {
+      const safe = Math.max(0, totalSeconds);
+      const mins = Math.floor(safe / 60);
+      const secs = safe % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function startExam(examId) {
+      const alreadySubmitted = state.results.some(
+        (r) => String(r.studentCode) === String(state.currentUser.code) && String(r.examId) === String(examId)
+      );
+      if (alreadySubmitted) {
+        alert("لقد قمت بتسليم هذا الامتحان مسبقاً ولا يمكن فتحه مرة أخرى.");
+        renderStudentDashboard();
+        return;
+      }
+
+      const exam = state.exams.find((e) => String(e.id) === String(examId));
+      const runner = document.getElementById("activeExamRunner");
+      if (!exam || !runner) return;
+
+      clearExamTimer();
+
+      const questions = Array.isArray(exam.questions) ? exam.questions : [];
+      const durationMinutes = Number(exam.durationMinutes) || 15;
+      const totalAllowedSeconds = durationMinutes * 60;
+      let remainingSeconds = totalAllowedSeconds;
+
+      state.activeExamState = {
+        examId: exam.id,
+        startedAt: Date.now(),
+        totalAllowedSeconds,
+        submitted: false
+      };
+
+      runner.classList.remove("hidden");
+      runner.innerHTML = `
+        <hr style="margin: 18px 0; border: 0; border-top: 1px solid var(--border);" />
+        <div class="welcome-header">
+          <h4 style="margin: 0; color: var(--navy);">${exam.title}</h4>
+          <div id="examCountdownPill" class="timer-pill">⏳ ${formatRemainingTime(remainingSeconds)}</div>
+        </div>
+        <form id="examAnswerForm" onsubmit="submitExam(event, '${exam.id}', false)">
+          ${questions.map((q, idx) => {
+            const qType = q.type || "mcq";
+            if (qType === "tf") {
+              return `
+                <div class="question-box">
+                  <div style="font-weight: 800; color: var(--navy);">${idx + 1}. ${q.text} <span class="badge-active">T/F</span></div>
+                  <label class="option-label">
+                    <input type="radio" name="q_${idx}" value="true" required />
+                    <span>True</span>
+                  </label>
+                  <label class="option-label">
+                    <input type="radio" name="q_${idx}" value="false" required />
+                    <span>False</span>
+                  </label>
+                </div>
+              `;
+            }
+
+            if (qType === "essay") {
+              return `
+                <div class="question-box">
+                  <div style="font-weight: 800; color: var(--navy);">${idx + 1}. ${q.text} <span class="badge-active">Essay</span></div>
+                  <textarea id="essay_q_${idx}" name="q_${idx}" rows="3" style="margin-top: 8px;" required></textarea>
+                </div>
+              `;
+            }
+
+            return `
+              <div class="question-box">
+                <div style="font-weight: 800; color: var(--navy);">${idx + 1}. ${q.text} <span class="badge-active">MCQ</span></div>
+                ${(q.options || []).map((opt, oIdx) => `
+                  <label class="option-label">
+                    <input type="radio" name="q_${idx}" value="${oIdx}" required />
+                    <span>${opt}</span>
+                  </label>
+                `).join("")}
+              </div>
+            `;
+          }).join("")}
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="submit" class="btn btn-success">${state.lang === "en" ? "Submit Exam" : "تسليم الامتحان"}</button>
+          </div>
+        </form>
+      `;
+
+      runner.scrollIntoView({ behavior: "smooth" });
+
+      state.examTimerInterval = setInterval(() => {
+        remainingSeconds -= 1;
+        const pill = document.getElementById("examCountdownPill");
+        if (pill) {
+          pill.textContent = `⏳ ${formatRemainingTime(remainingSeconds)}`;
+        }
+        if (remainingSeconds <= 0) {
+          clearExamTimer();
+          submitExam(null, exam.id, true);
+        }
+      }, 1000);
+    }
+
+    async function submitExam(e, examId, isAutoSubmit = false) {
+      if (e) e.preventDefault();
+      if (!state.activeExamState || state.activeExamState.submitted) return;
+      state.activeExamState.submitted = true;
+
+      const elapsedSeconds = Math.min(
+        state.activeExamState.totalAllowedSeconds || Infinity,
+        Math.max(1, Math.round((Date.now() - Number(state.activeExamState.startedAt || Date.now())) / 1000))
+      );
+      const elapsedFormatted = formatDurationHuman(elapsedSeconds);
+
+      clearExamTimer();
+
+      const exam = state.exams.find((ex) => String(ex.id) === String(examId));
+      if (!exam || !state.currentUser) return;
+
+      const alreadySubmitted = state.results.some(
+        (r) => String(r.studentCode) === String(state.currentUser.code) && String(r.examId) === String(exam.id)
+      );
+      if (alreadySubmitted) return;
+
+      const questions = Array.isArray(exam.questions) ? exam.questions : [];
+      let score = 0;
+      let autoGradedQuestions = 0;
+      const essayAnswers = [];
+
+      questions.forEach((q, idx) => {
+        const qType = q.type || "mcq";
+
+        if (qType === "tf") {
+          autoGradedQuestions += 1;
+          const chosen = document.querySelector(`input[name="q_${idx}"]:checked`);
+          if (chosen && String(chosen.value) === String(q.correctAnswer)) {
+            score += 1;
+          }
+        } else if (qType === "essay") {
+          const ta = document.getElementById(`essay_q_${idx}`);
+          essayAnswers.push({
+            question: q.text,
+            answer: ta ? ta.value.trim() : ""
+          });
+        } else {
+          autoGradedQuestions += 1;
+          const chosen = document.querySelector(`input[name="q_${idx}"]:checked`);
+          if (chosen && Number(chosen.value) === Number(q.correctIndex)) {
+            score += 1;
+          }
+        }
+      });
+
+      const resultPayload = {
+        examId: exam.id,
+        examTitle: exam.title,
+        studentCode: state.currentUser.code,
+        studentName: state.currentUser.name,
+        grade: state.currentUser.grade,
+        score,
+        total: autoGradedQuestions,
+        essayAnswers,
+        elapsedSeconds,
+        elapsedFormatted,
+        published: false,
+        autoSubmitted: Boolean(isAutoSubmit),
+        submittedAt: new Date().toISOString()
+      };
+
+      try {
+        const docRef = await addDoc(collection(db, "results"), resultPayload);
+        state.results.push({ id: docRef.id, ...resultPayload });
+      } catch (err) {
+        console.warn("Could not save result remotely:", err);
+        state.results.push({ id: String(Date.now()), ...resultPayload });
+      }
+
+      const runner = document.getElementById("activeExamRunner");
+      if (runner) {
+        runner.innerHTML = `
+          <div class="submitted-banner">
+            <div>${isAutoSubmit ? "⏰" : "✅"} ${state.lang === "en" ? "Exam Submitted" : "تم تسليم الامتحان"}</div>
+            <div class="elapsed-badge">⏱️ ${t("timeSpentLabel")}: ${elapsedFormatted}</div>
+          </div>
+        `;
+      }
+
+      renderStudentDashboard();
+    }
+
+    function ensureQuestionBuilderInitialized() {
+      const builder = document.getElementById("examQuestionsBuilder");
+      if (builder && builder.children.length === 0) {
+        addQuestionBuilderItem("mcq");
+      }
+    }
+
+    function addQuestionBuilderItem(defaultType = "mcq") {
+      const builder = document.getElementById("examQuestionsBuilder");
+      if (!builder) return;
+
+      const qIndex = builder.children.length;
+      const box = document.createElement("div");
+      box.className = "question-box";
+      box.dataset.qIndex = String(qIndex);
+
+      box.innerHTML = `
+        <div class="question-head">
+          <label style="margin:0;">Q ${qIndex + 1}</label>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <select class="q-type-select" style="width:auto;" onchange="renderQuestionTypeFields(this)">
+              <option value="mcq" ${defaultType === "mcq" ? "selected" : ""}>MCQ</option>
+              <option value="tf" ${defaultType === "tf" ? "selected" : ""}>True / False</option>
+              <option value="essay" ${defaultType === "essay" ? "selected" : ""}>Essay</option>
+            </select>
+            ${qIndex > 0 ? `<button type="button" class="btn btn-danger btn-sm" onclick="removeQuestionBuilderItem(this)">✕</button>` : ""}
+          </div>
+        </div>
+        <div class="form-group">
+          <input type="text" class="q-text-input" required />
+        </div>
+        <div class="q-dynamic-fields"></div>
+      `;
+
+      builder.appendChild(box);
+      const selectEl = box.querySelector(".q-type-select");
+      renderQuestionTypeFields(selectEl);
+    }
+
+    function removeQuestionBuilderItem(btnEl) {
+      const box = btnEl.closest(".question-box");
+      if (!box) return;
+      box.remove();
+
+      const boxes = document.querySelectorAll("#examQuestionsBuilder .question-box");
+      boxes.forEach((b, idx) => {
+        b.dataset.qIndex = String(idx);
+        const lbl = b.querySelector(".question-head label");
+        if (lbl) lbl.textContent = `Q ${idx + 1}`;
+      });
+    }
+
+    function renderQuestionTypeFields(selectEl) {
+      const box = selectEl.closest(".question-box");
+      if (!box) return;
+      const dyn = box.querySelector(".q-dynamic-fields");
+      const type = selectEl.value;
+
+      if (type === "tf") {
+        dyn.innerHTML = `
+          <div class="form-group" style="margin-bottom:0;">
+            <select class="q-tf-correct">
+              <option value="true">True</option>
+              <option value="false">False</option>
+            </select>
+          </div>
+        `;
+      } else if (type === "essay") {
+        dyn.innerHTML = `<div style="font-size:12.5px; color:var(--muted);">Essay</div>`;
+      } else {
+        dyn.innerHTML = `
+          <div class="grid-2">
+            <input type="text" class="q-opt-0" required />
+            <input type="text" class="q-opt-1" required />
+            <input type="text" class="q-opt-2" required />
+            <input type="text" class="q-opt-3" required />
+          </div>
+          <div class="form-group" style="margin-top:10px; margin-bottom:0;">
+            <select class="q-mcq-correct">
+              <option value="0">1</option>
+              <option value="1">2</option>
+              <option value="2">3</option>
+              <option value="3">4</option>
+            </select>
+          </div>
+        `;
+      }
+    }
+
+    function switchAdminSection(secName) {
+      if (!hasStaffPermission(secName)) {
+        alert("ليس لديك صلاحية فتح هذا القسم حالياً.");
+        return;
+      }
+
+      state.adminSection = secName;
+      const map = {
+        notices: {
+          btn: document.getElementById("adminBtnNotices"),
+          sec: document.getElementById("adminNoticesSection")
+        },
+        sheets: {
+          btn: document.getElementById("adminBtnSheets"),
+          sec: document.getElementById("adminSheetsSection")
+        },
+        exams: {
+          btn: document.getElementById("adminBtnExams"),
+          sec: document.getElementById("adminExamsSection")
+        },
+        students: {
+          btn: document.getElementById("adminBtnStudents"),
+          sec: document.getElementById("adminStudentsSection")
+        },
+        results: {
+          btn: document.getElementById("adminBtnResults"),
+          sec: document.getElementById("adminResultsSection")
+        },
+        secretary: {
+          btn: null,
+          sec: document.getElementById("adminSecretarySection")
+        },
+        security: {
+          btn: null,
+          sec: document.getElementById("adminSecuritySection")
+        }
+      };
+
+      Object.entries(map).forEach(([key, obj]) => {
+        if (!obj.sec) return;
+        const active = key === secName && hasStaffPermission(key);
+        obj.sec.classList.toggle("hidden", !active);
+        if (obj.btn) {
+          obj.btn.className = active ? "btn btn-primary" : "btn btn-outline";
+        }
+      });
+
+      if (secName === "exams") {
+        ensureQuestionBuilderInitialized();
+      }
+      renderAdminListsAndTables();
+    }
+
+    async function seedDemoData() {
+      closeAllDropdowns();
+      try {
+        const existingStudents = await getDocs(collection(db, "students"));
+        const existingNotices = await getDocs(collection(db, "notices"));
+
+        if (!existingStudents.empty || !existingNotices.empty) {
+          alert("البيانات التجريبية موجودة بالفعل على السحابة.");
+          await refreshAllData(false);
+          return;
+        }
+
+        const demoStudents = [
+          { id: "ST101", code: "ST101", name: "يوسف أحمد", grade: "الأول الابتدائي", password: "111", isActive: true, avatar: "" },
+          { id: "ST301", code: "ST301", name: "عمر خالد", grade: "الثالث الثانوي", password: "111", isActive: true, avatar: "" }
+        ];
+
+        for (const st of demoStudents) {
+          await setDoc(doc(db, "students", st.id), st);
+        }
+
+        await addDoc(collection(db, "notices"), {
+          grade: "كل الصفوف",
+          text: "Mr. Fathy Mohamed"
+        });
+
+        await addDoc(collection(db, "schedules"), {
+          grade: "الأول الابتدائي",
+          scheduleText: "الأحد والأربعاء - 4:00 مساءً"
+        });
+
+        await addDoc(collection(db, "sheets"), {
+          grade: "الأول الابتدائي",
+          title: "Unit 1 Sheet",
+          mediaType: "pdf",
+          link: "https://example.com/sheet1.pdf",
+          notes: ""
+        });
+
+        const now = Date.now();
+        await addDoc(collection(db, "exams"), {
+          grade: "الأول الابتدائي",
+          title: "Quiz 1",
+          durationMinutes: 10,
+          availValue: 24,
+          availUnit: "hours",
+          availableFrom: now,
+          createdAt: now,
+          questions: [
+            {
+              type: "mcq",
+              text: "I _____ a book.",
+              options: ["read", "reads", "reading", "is"],
+              correctIndex: 0
+            },
+            {
+              type: "tf",
+              text: "A cat is an animal.",
+              correctAnswer: "true"
+            }
+          ]
+        });
+
+        alert("✓");
+        await refreshAllData(false);
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    async function addNotice(e) {
+      e.preventDefault();
+      if (!hasStaffPermission("notices")) return;
+      const grade = document.getElementById("noticeGrade").value;
+      const text = document.getElementById("noticeText").value.trim();
+      if (!text) return;
+
+      const payload = { grade, text, createdAt: Date.now() };
+      const refDoc = await addDoc(collection(db, "notices"), payload);
+      state.notices.push({ id: refDoc.id, ...payload });
+      e.target.reset();
+      renderAdminListsAndTables();
+    }
+
+    async function deleteNotice(id) {
+      if (!hasStaffPermission("notices")) return;
+      if (!confirm("?")) return;
+      await deleteDoc(doc(db, "notices", id));
+      state.notices = state.notices.filter((n) => String(n.id) !== String(id));
+      renderAdminListsAndTables();
+    }
+
+    async function addSchedule(e) {
+      e.preventDefault();
+      if (!hasStaffPermission("notices")) return;
+      const grade = document.getElementById("scheduleGrade").value;
+      const scheduleText = document.getElementById("scheduleText").value.trim();
+      if (!scheduleText) return;
+
+      const payload = { grade, scheduleText, createdAt: Date.now() };
+      const refDoc = await addDoc(collection(db, "schedules"), payload);
+      state.schedules.push({ id: refDoc.id, ...payload });
+      e.target.reset();
+      renderAdminListsAndTables();
+    }
+
+    async function deleteSchedule(id) {
+      if (!hasStaffPermission("notices")) return;
+      if (!confirm("?")) return;
+      await deleteDoc(doc(db, "schedules", id));
+      state.schedules = state.schedules.filter((s) => String(s.id) !== String(id));
+      renderAdminListsAndTables();
+    }
+
+    async function addSheet(e) {
+      e.preventDefault();
+      if (!hasStaffPermission("sheets")) return;
+      const title = document.getElementById("sheetTitle").value.trim();
+      const mediaType = document.getElementById("sheetType").value;
+      const grade = document.getElementById("sheetGrade").value;
+      const picker = document.getElementById("sheetFilePicker");
+      const pickedFile = picker?.files?.[0];
+      let link = document.getElementById("sheetLink").value.trim();
+      if (state.pickedSheetDataUrl && state.pickedSheetDataUrl.length <= 750000) {
+        link = state.pickedSheetDataUrl;
+      }
+      const notes = document.getElementById("sheetNotes").value.trim();
+
+      const payload = {
+        title,
+        mediaType,
+        grade,
+        link,
+        fileName: pickedFile ? pickedFile.name : "",
+        notes,
+        createdAt: Date.now()
+      };
+      const refDoc = await addDoc(collection(db, "sheets"), payload);
+      state.sheets.push({ id: refDoc.id, ...payload });
+      state.pickedSheetDataUrl = "";
+      document.getElementById("sheetPickedFileInfo").textContent = "";
+      e.target.reset();
+      renderAdminListsAndTables();
+    }
+
+    async function deleteSheet(id) {
+      if (!hasStaffPermission("sheets")) return;
+      if (!confirm("?")) return;
+      await deleteDoc(doc(db, "sheets", id));
+      state.sheets = state.sheets.filter((s) => String(s.id) !== String(id));
+      renderAdminListsAndTables();
+    }
+
+    async function createExam(e) {
+      e.preventDefault();
+      if (!hasStaffPermission("exams")) return;
+
+      const title = document.getElementById("examTitle").value.trim();
+      const grade = document.getElementById("examGrade").value;
+      const durationMinutes = Math.max(1, Number(document.getElementById("examDuration").value) || 15);
+      const availValue = Math.max(1, Number(document.getElementById("examAvailValue").value) || 24);
+      const availUnit = document.getElementById("examAvailUnit").value === "days" ? "days" : "hours";
+
+      const boxes = Array.from(document.querySelectorAll("#examQuestionsBuilder .question-box"));
+      if (!boxes.length) return;
+
+      const questions = boxes.map((box) => {
+        const type = box.querySelector(".q-type-select").value;
+        const text = box.querySelector(".q-text-input").value.trim();
+
+        if (type === "tf") {
+          const correctAnswer = box.querySelector(".q-tf-correct").value;
+          return { type: "tf", text, correctAnswer };
+        }
+
+        if (type === "essay") {
+          return { type: "essay", text };
+        }
+
+        return {
+          type: "mcq",
+          text,
+          options: [
+            box.querySelector(".q-opt-0").value.trim(),
+            box.querySelector(".q-opt-1").value.trim(),
+            box.querySelector(".q-opt-2").value.trim(),
+            box.querySelector(".q-opt-3").value.trim()
+          ],
+          correctIndex: Number(box.querySelector(".q-mcq-correct").value)
+        };
+      });
+
+      const now = Date.now();
+      const payload = {
+        title,
+        grade,
+        durationMinutes,
+        availValue,
+        availUnit,
+        availableFrom: now,
+        questions,
+        createdAt: now
+      };
+
+      const refDoc = await addDoc(collection(db, "exams"), payload);
+      state.exams.push({ id: refDoc.id, ...payload });
+      e.target.reset();
+      document.getElementById("examQuestionsBuilder").innerHTML = "";
+      addQuestionBuilderItem("mcq");
+      renderAdminListsAndTables();
+    }
+
+    function viewExamDetails(examId) {
+      const exam =
+        state.exams.find((e) => String(e.id) === String(examId)) ||
+        state.pastExams.find((e) => String(e.id) === String(examId));
+      if (!exam) return;
+
+      const questions = Array.isArray(exam.questions) ? exam.questions : [];
+      const backdrop = document.getElementById("examModalBackdrop");
+      const card = document.getElementById("examModalCard");
+
+      card.innerHTML = `
+        <div class="welcome-header">
+          <h3 style="margin:0; color:var(--navy);">👁️ ${exam.title}</h3>
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeExamModal()">✕</button>
+        </div>
+        <div class="item-meta">
+          <strong>${exam.grade}</strong> • ${exam.durationMinutes}m • ${formatAvailLabel(exam)} • ${questions.length}
+        </div>
+        ${questions.map((q, idx) => {
+          const qType = q.type || "mcq";
+          if (qType === "tf") {
+            return `
+              <div class="question-box">
+                <div style="font-weight:800; color:var(--navy);">${idx + 1}. ${q.text} <span class="badge-active">T/F</span></div>
+                <div style="margin-top:6px; font-size:13px; color:var(--success); font-weight:700;">
+                  ${String(q.correctAnswer) === "true" ? "True" : "False"}
+                </div>
+              </div>
+            `;
+          }
+          if (qType === "essay") {
+            return `
+              <div class="question-box">
+                <div style="font-weight:800; color:var(--navy);">${idx + 1}. ${q.text} <span class="badge-active">Essay</span></div>
+              </div>
+            `;
+          }
+          return `
+            <div class="question-box">
+              <div style="font-weight:800; color:var(--navy);">${idx + 1}. ${q.text} <span class="badge-active">MCQ</span></div>
+              ${(q.options || []).map((opt, oIdx) => `
+                <div style="margin-top:6px; font-size:13px; font-weight:${Number(q.correctIndex) === oIdx ? "800" : "600"}; color:${Number(q.correctIndex) === oIdx ? "var(--success)" : "var(--text)"};">
+                  ${oIdx + 1}) ${opt} ${Number(q.correctIndex) === oIdx ? "✅" : ""}
+                </div>
+              `).join("")}
+            </div>
+          `;
+        }).join("")}
+      `;
+
+      backdrop.classList.remove("hidden");
+    }
+
+    function openEditExamModal(examId) {
+      if (!hasStaffPermission("exams")) return;
+      const exam =
+        state.exams.find((e) => String(e.id) === String(examId)) ||
+        state.pastExams.find((e) => String(e.id) === String(examId));
+      if (!exam) return;
+
+      const backdrop = document.getElementById("examModalBackdrop");
+      const card = document.getElementById("examModalCard");
+
+      card.innerHTML = `
+        <div class="welcome-header">
+          <h3 style="margin:0; color:var(--navy);">✏️ ${exam.title}</h3>
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeExamModal()">✕</button>
+        </div>
+        <form onsubmit="saveExamEdits(event, '${exam.id}')">
+          <div class="grid-2">
+            <div class="form-group">
+              <input id="editExamTitle" type="text" value="${exam.title || ""}" required />
+            </div>
+            <div class="form-group">
+              <select id="editExamGrade">
+                ${ALL_GRADES_WITH_ALL.map((g) => `<option value="${g}" ${exam.grade === g ? "selected" : ""}>${g}</option>`).join("")}
+              </select>
+            </div>
+            <div class="form-group">
+              <input id="editExamDuration" type="number" min="1" max="300" value="${Number(exam.durationMinutes) || 15}" required />
+            </div>
+            <div class="form-group">
+              <div class="input-with-icon">
+                <input id="editExamAvailValue" type="number" min="1" max="365" value="${Number(exam.availValue) || 24}" required />
+                <select id="editExamAvailUnit" style="width:auto;">
+                  <option value="hours" ${exam.availUnit !== "days" ? "selected" : ""}>h</option>
+                  <option value="days" ${exam.availUnit === "days" ? "selected" : ""}>d</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div id="editExamQuestionsWrap">
+            ${(exam.questions || []).map((q, idx) => {
+              const qType = q.type || "mcq";
+              return `
+                <div class="question-box edit-q-box" data-type="${qType}">
+                  <label>Q ${idx + 1}</label>
+                  <input type="text" class="edit-q-text" value="${q.text || ""}" style="margin-bottom:8px;" required />
+                  ${qType === "tf" ? `
+                    <select class="edit-q-tf-correct">
+                      <option value="true" ${String(q.correctAnswer) === "true" ? "selected" : ""}>True</option>
+                      <option value="false" ${String(q.correctAnswer) === "false" ? "selected" : ""}>False</option>
+                    </select>
+                  ` : qType === "essay" ? `` : `
+                    <div class="grid-2">
+                      <input type="text" class="edit-q-opt-0" value="${(q.options || [])[0] || ""}" required />
+                      <input type="text" class="edit-q-opt-1" value="${(q.options || [])[1] || ""}" required />
+                      <input type="text" class="edit-q-opt-2" value="${(q.options || [])[2] || ""}" required />
+                      <input type="text" class="edit-q-opt-3" value="${(q.options || [])[3] || ""}" required />
+                    </div>
+                    <div class="form-group" style="margin-top:8px; margin-bottom:0;">
+                      <select class="edit-q-mcq-correct">
+                        ${[0, 1, 2, 3].map((o) => `<option value="${o}" ${Number(q.correctIndex) === o ? "selected" : ""}>${o + 1}</option>`).join("")}
+                      </select>
+                    </div>
+                  `}
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+            <button type="submit" class="btn btn-success">✓</button>
+            <button type="button" class="btn btn-outline" onclick="closeExamModal()">✕</button>
+          </div>
+        </form>
+      `;
+
+      backdrop.classList.remove("hidden");
+    }
+
+    async function saveExamEdits(e, examId) {
+      e.preventDefault();
+      if (!hasStaffPermission("exams")) return;
+
+      const title = document.getElementById("editExamTitle").value.trim();
+      const grade = document.getElementById("editExamGrade").value;
+      const durationMinutes = Math.max(1, Number(document.getElementById("editExamDuration").value) || 15);
+      const availValue = Math.max(1, Number(document.getElementById("editExamAvailValue").value) || 24);
+      const availUnit = document.getElementById("editExamAvailUnit").value === "days" ? "days" : "hours";
+
+      const questions = Array.from(document.querySelectorAll("#editExamQuestionsWrap .edit-q-box")).map((box) => {
+        const type = box.dataset.type || "mcq";
+        const text = box.querySelector(".edit-q-text").value.trim();
+        if (type === "tf") {
+          return { type: "tf", text, correctAnswer: box.querySelector(".edit-q-tf-correct").value };
+        }
+        if (type === "essay") {
+          return { type: "essay", text };
+        }
+        return {
+          type: "mcq",
+          text,
+          options: [
+            box.querySelector(".edit-q-opt-0").value.trim(),
+            box.querySelector(".edit-q-opt-1").value.trim(),
+            box.querySelector(".edit-q-opt-2").value.trim(),
+            box.querySelector(".edit-q-opt-3").value.trim()
+          ],
+          correctIndex: Number(box.querySelector(".edit-q-mcq-correct").value)
+        };
+      });
+
+      const activeIdx = state.exams.findIndex((ex) => String(ex.id) === String(examId));
+      if (activeIdx >= 0) {
+        const updatedPayload = {
+          title,
+          grade,
+          durationMinutes,
+          availValue,
+          availUnit,
+          availableFrom: Date.now(),
+          questions
+        };
+        await updateDoc(doc(db, "exams", String(examId)), updatedPayload);
+        state.exams[activeIdx] = { ...state.exams[activeIdx], ...updatedPayload };
+      } else {
+        const pastIdx = state.pastExams.findIndex((ex) => String(ex.id) === String(examId));
+        if (pastIdx >= 0) {
+          const updatedPayload = { title, grade, durationMinutes, availValue, availUnit, questions };
+          await updateDoc(doc(db, "pastExams", String(examId)), updatedPayload);
+          state.pastExams[pastIdx] = { ...state.pastExams[pastIdx], ...updatedPayload };
+        }
+      }
+
+      closeExamModal();
+      renderAdminListsAndTables();
+    }
+
+    async function resendExamToStudents(examId) {
+      if (!hasStaffPermission("exams")) return;
+      const sourceExam =
+        state.exams.find((e) => String(e.id) === String(examId)) ||
+        state.pastExams.find((e) => String(e.id) === String(examId));
+      if (!sourceExam) return;
+
+      const resetAttempts = confirm("?");
+
+      if (resetAttempts) {
+        const matchingResults = state.results.filter((r) => String(r.examId) === String(sourceExam.id));
+        for (const r of matchingResults) {
+          try {
+            await deleteDoc(doc(db, "results", String(r.id)));
+          } catch (err) {
+            console.warn("Failed deleting old student attempt:", err);
+          }
+        }
+        state.results = state.results.filter((r) => String(r.examId) !== String(sourceExam.id));
+      }
+
+      const now = Date.now();
+      const freshExamData = {
+        title: sourceExam.title,
+        grade: sourceExam.grade,
+        durationMinutes: Number(sourceExam.durationMinutes) || 15,
+        availValue: Math.max(1, Number(sourceExam.availValue) || 24),
+        availUnit: sourceExam.availUnit === "days" ? "days" : "hours",
+        availableFrom: now,
+        createdAt: now,
+        questions: Array.isArray(sourceExam.questions) ? sourceExam.questions : []
+      };
+
+      const existingActiveIdx = state.exams.findIndex((e) => String(e.id) === String(sourceExam.id));
+      if (existingActiveIdx >= 0) {
+        await updateDoc(doc(db, "exams", String(sourceExam.id)), freshExamData);
+        state.exams[existingActiveIdx] = { id: sourceExam.id, ...freshExamData };
+      } else {
+        const refDoc = await addDoc(collection(db, "exams"), freshExamData);
+        state.exams.push({ id: refDoc.id, ...freshExamData });
+      }
+
+      renderAdminListsAndTables();
+    }
+
+    async function deleteExamById(examId) {
+      if (!hasStaffPermission("exams")) return;
+      if (!confirm("?")) return;
+
+      const inActive = state.exams.some((e) => String(e.id) === String(examId));
+      if (inActive) {
+        try {
+          await deleteDoc(doc(db, "exams", String(examId)));
+        } catch (err) {
+          console.warn("Active exam delete err:", err);
+        }
+        state.exams = state.exams.filter((e) => String(e.id) !== String(examId));
+      }
+
+      const inPast = state.pastExams.some((e) => String(e.id) === String(examId));
+      if (inPast) {
+        try {
+          await deleteDoc(doc(db, "pastExams", String(examId)));
+        } catch (err) {
+          console.warn("Past exam delete err:", err);
+        }
+        state.pastExams = state.pastExams.filter((e) => String(e.id) !== String(examId));
+      }
+
+      renderAdminListsAndTables();
+    }
+
+    function closeExamModal(e) {
+      if (e && e.target && e.target.id !== "examModalBackdrop") return;
+      const backdrop = document.getElementById("examModalBackdrop");
+      if (backdrop) backdrop.classList.add("hidden");
+    }
+
+    async function addStudent(e) {
+      e.preventDefault();
+      if (!hasStaffPermission("students")) return;
+      const code = document.getElementById("newStudentCode").value.trim();
+      const name = document.getElementById("newStudentName").value.trim();
+      const grade = document.getElementById("newStudentGrade").value;
+      const password = document.getElementById("newStudentPass").value.trim();
+
+      const payload = { code, name, grade, password, isActive: true, avatar: "" };
+      await setDoc(doc(db, "students", code), payload);
+
+      const idx = state.students.findIndex((s) => s.code === code);
+      if (idx >= 0) state.students[idx] = { id: code, ...payload };
+      else state.students.push({ id: code, ...payload });
+
+      e.target.reset();
+      renderAdminListsAndTables();
+    }
+
+    async function editStudentPassword(studentCode) {
+      if (!hasStaffPermission("students")) return;
+      const student = state.students.find((s) => String(s.code) === String(studentCode));
+      if (!student) return;
+
+      const nextPass = prompt(`${student.name} (${student.code}):`, student.password || "");
+      if (nextPass === null) return;
+      const trimmed = nextPass.trim();
+      if (!trimmed) return;
+
+      const docId = student.id || student.code;
+      await updateDoc(doc(db, "students", docId), { password: trimmed });
+      student.password = trimmed;
+      renderAdminListsAndTables();
+    }
+
+    async function toggleStudentStatus(studentCode) {
+      if (!hasStaffPermission("students")) return;
+      const student = state.students.find((s) => String(s.code) === String(studentCode));
+      if (!student) return;
+
+      const currentlyActive = student.isActive !== false;
+      const nextActive = !currentlyActive;
+      const docId = student.id || student.code;
+
+      await updateDoc(doc(db, "students", docId), { isActive: nextActive });
+      student.isActive = nextActive;
+      renderAdminListsAndTables();
+    }
+
+    async function publishResultToStudent(resultId, publishFlag = true) {
+      if (!hasStaffPermission("results")) return;
+      const res = state.results.find((r) => String(r.id) === String(resultId));
+      if (!res) return;
+
+      await updateDoc(doc(db, "results", res.id), { published: publishFlag });
+      res.published = publishFlag;
+      renderAdminListsAndTables();
+    }
+
+    async function saveSecretarySettings(e) {
+      e.preventDefault();
+      if (state.currentUser?.role !== "admin") return;
+
+      const secUser = document.getElementById("secretaryUserInput").value.trim();
+      const secPass = document.getElementById("secretaryPassInput").value.trim();
+      if (!secUser || !secPass) return;
+
+      const nextConfig = {
+        username: secUser,
+        password: secPass,
+        permissions: {
+          notices: document.getElementById("permNotices").checked,
+          sheets: document.getElementById("permSheets").checked,
+          exams: document.getElementById("permExams").checked,
+          students: document.getElementById("permStudents").checked,
+          results: document.getElementById("permResults").checked
+        },
+        updatedAt: new Date().toISOString()
+      };
+
+      await setDoc(doc(db, "settings", "secretary"), nextConfig, { merge: true });
+      state.secretaryConfig = nextConfig;
+      alert("✓");
+    }
+
+    async function changeStaffPassword(e) {
+      e.preventDefault();
+      const nextUsername = document.getElementById("staffUsernameInput").value.trim();
+      const currentPass = document.getElementById("currentStaffPassInput").value.trim();
+      const newPass = document.getElementById("newStaffPassInput").value.trim();
+      const confirmPass = document.getElementById("confirmStaffPassInput").value.trim();
+
+      if (!nextUsername) return;
+
+      const isAdmin = state.currentUser?.role === "admin";
+      const expectedCurrent = isAdmin ? String(state.adminPassword) : String(state.secretaryConfig.password);
+
+      if (currentPass !== expectedCurrent || newPass.length < 3 || newPass !== confirmPass) {
+        alert("✕");
+        return;
+      }
+
+      if (isAdmin) {
+        await setDoc(doc(db, "settings", "admin"), {
+          username: nextUsername,
+          password: newPass,
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+        state.adminUsername = nextUsername;
+        state.adminPassword = newPass;
+        state.currentUser.code = nextUsername;
+      } else {
+        await setDoc(doc(db, "settings", "secretary"), {
+          username: nextUsername,
+          password: newPass,
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+        state.secretaryConfig.username = nextUsername;
+        state.secretaryConfig.password = newPass;
+        state.currentUser.code = nextUsername;
+      }
+
+      document.getElementById("currentStaffPassInput").value = "";
+      document.getElementById("newStaffPassInput").value = "";
+      document.getElementById("confirmStaffPassInput").value = "";
+      alert("✓");
+    }
+
+    function renderAdminListsAndTables() {
+      const noticesList = document.getElementById("adminNoticesList");
+      if (noticesList) {
+        noticesList.innerHTML = !state.notices.length
+          ? `<p style="color:var(--muted); font-size:13px;">—</p>`
+          : state.notices.map((n) => `
+              <div class="item-card item-row">
+                <div>
+                  <div class="item-title">${n.text || ""}</div>
+                  <div class="item-meta">${n.grade || ""}</div>
+                </div>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteNotice('${n.id}')">🗑️</button>
+              </div>
+            `).join("");
+      }
+
+      const schedulesList = document.getElementById("adminSchedulesList");
+      if (schedulesList) {
+        schedulesList.innerHTML = !state.schedules.length
+          ? `<p style="color:var(--muted); font-size:13px;">—</p>`
+          : state.schedules.map((sc) => `
+              <div class="item-card item-row">
+                <div>
+                  <div class="item-title">${sc.scheduleText || sc.time || ""}</div>
+                  <div class="item-meta">${sc.grade || ""}</div>
+                </div>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteSchedule('${sc.id}')">🗑️</button>
+              </div>
+            `).join("");
+      }
+
+      const sheetsList = document.getElementById("adminSheetsList");
+      if (sheetsList) {
+        sheetsList.innerHTML = !state.sheets.length
+          ? `<p style="color:var(--muted); font-size:13px;">—</p>`
+          : state.sheets.map((sh) => `
+              <div class="item-card item-row">
+                <div>
+                  <div class="item-title">${sh.title || ""} <span class="badge-active">${getMediaTypeLabel(sh.mediaType)}</span></div>
+                  <div class="item-meta">${sh.grade || ""} ${sh.fileName ? "• " + sh.fileName : ""} ${sh.notes ? "• " + sh.notes : ""}</div>
+                </div>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteSheet('${sh.id}')">🗑️</button>
+              </div>
+            `).join("");
+      }
+
+      const examsList = document.getElementById("adminExamsList");
+      if (examsList) {
+        examsList.innerHTML = !state.exams.length
+          ? `<p style="color:var(--muted); font-size:13px;">—</p>`
+          : state.exams.map((ex) => {
+              const qCount = Array.isArray(ex.questions) ? ex.questions.length : 0;
+              return `
+                <div class="item-card item-row">
+                  <div>
+                    <div class="item-title">📝 ${ex.title || ""}</div>
+                    <div class="item-meta">${ex.grade || ""} • ${qCount} • ${Number(ex.durationMinutes) || 15}m • ${formatAvailLabel(ex)}</div>
+                  </div>
+                  <div class="action-group">
+                    <button type="button" class="btn btn-outline btn-sm" onclick="viewExamDetails('${ex.id}')">👁️</button>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="openEditExamModal('${ex.id}')">✏️</button>
+                    <button type="button" class="btn btn-gold btn-sm" onclick="resendExamToStudents('${ex.id}')">📤</button>
+                    <button type="button" class="btn btn-danger btn-sm" onclick="deleteExamById('${ex.id}')">🗑️</button>
+                  </div>
+                </div>
+              `;
+            }).join("");
+      }
+
+      const stWrap = document.getElementById("adminStudentsTableWrap");
+      if (stWrap) {
+        stWrap.innerHTML = !state.students.length
+          ? `<p style="color: var(--muted);">—</p>`
+          : `
+            <table>
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Name</th>
+                  <th>Grade</th>
+                  <th>Pass</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${state.students.map((s) => {
+                  const active = s.isActive !== false;
+                  return `
+                    <tr>
+                      <td>${s.code || ""}</td>
+                      <td>${s.name || ""}</td>
+                      <td>${s.grade || ""}</td>
+                      <td>${s.password || ""}</td>
+                      <td>
+                        <span class="${active ? "badge-active" : "badge-suspended"}">
+                          ${active ? "Active" : "Suspended"}
+                        </span>
+                      </td>
+                      <td>
+                        <div class="action-group">
+                          <button type="button" class="btn btn-outline btn-sm" onclick="editStudentPassword('${s.code}')">🔑</button>
+                          <button type="button" class="btn btn-sm ${active ? "btn-warning" : "btn-success"}" onclick="toggleStudentStatus('${s.code}')">
+                            ${active ? "⛔" : "✅"}
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          `;
+      }
+
+      const resWrap = document.getElementById("adminResultsTableWrap");
+      if (resWrap) {
+        resWrap.innerHTML = !state.results.length
+          ? `<p style="color: var(--muted);">—</p>`
+          : `
+            <table>
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Exam</th>
+                  <th>Score</th>
+                  <th>Time</th>
+                  <th>Essay</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${state.results.map((r) => {
+                  const isPub = Boolean(r.published);
+                  const spentText = r.elapsedFormatted || (r.elapsedSeconds ? formatDurationHuman(r.elapsedSeconds) : "—");
+                  const essayText = Array.isArray(r.essayAnswers) && r.essayAnswers.length
+                    ? r.essayAnswers.map((ea, i) => `<div><strong>#${i + 1}:</strong> ${ea.answer || "—"}</div>`).join("")
+                    : "—";
+                  return `
+                    <tr>
+                      <td>${r.studentName || r.studentCode || ""}</td>
+                      <td>${r.examTitle || ""}</td>
+                      <td>${r.score} / ${r.total}</td>
+                      <td>⏱️ ${spentText}</td>
+                      <td>${essayText}</td>
+                      <td>
+                        <span class="${isPub ? "badge-active" : "badge-suspended"}">
+                          ${isPub ? "Published" : "Hidden"}
+                        </span>
+                      </td>
+                      <td>
+                        <button type="button" class="btn btn-sm ${isPub ? "btn-warning" : "btn-success"}" onclick="publishResultToStudent('${r.id}', ${!isPub})">
+                          ${isPub ? "👁️‍🗨️" : "📤"}
+                        </button>
+                      </td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          `;
+      }
+
+      const pastWrap = document.getElementById("adminPastExamsWrap");
+      if (pastWrap) {
+        pastWrap.innerHTML = !state.pastExams.length
+          ? `<p style="color: var(--muted); font-size:13px;">—</p>`
+          : state.pastExams.map((ex) => {
+              const qCount = Array.isArray(ex.questions) ? ex.questions.length : 0;
+              return `
+                <div class="item-card item-row">
+                  <div>
+                    <div class="item-title">🕒 ${ex.title || ""}</div>
+                    <div class="item-meta">${ex.grade || ""} • ${qCount} • ${Number(ex.durationMinutes) || 15}m</div>
+                  </div>
+                  <div class="action-group">
+                    <button type="button" class="btn btn-outline btn-sm" onclick="viewExamDetails('${ex.id}')">👁️</button>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="openEditExamModal('${ex.id}')">✏️</button>
+                    <button type="button" class="btn btn-gold btn-sm" onclick="resendExamToStudents('${ex.id}')">📤</button>
+                    <button type="button" class="btn btn-danger btn-sm" onclick="deleteExamById('${ex.id}')">🗑️</button>
+                  </div>
+                </div>
+              `;
+            }).join("");
+      }
+    }
+
+    Object.assign(window, {
+      handleLogin,
+      logoutUser,
+      refreshAllData,
+      toggleSiteLanguage,
+      toggleStudentSettingsMenu,
+      toggleStaffSettingsMenu,
+      toggleGuestSettingsMenu,
+      openStaffSectionFromMenu,
+      openStudentProfileModal,
+      closeStudentProfileModal,
+      triggerStudentAvatarPicker,
+      handleStudentAvatarFileChange,
+      clearStudentAvatarToInitials,
+      saveStudentProfile,
+      switchStudentTab,
+      startExam,
+      submitExam,
+      addQuestionBuilderItem,
+      removeQuestionBuilderItem,
+      renderQuestionTypeFields,
+      switchAdminSection,
+      seedDemoData,
+      addNotice,
+      deleteNotice,
+      addSchedule,
+      deleteSchedule,
+      triggerSheetFilePicker,
+      handleSheetFileSelected,
+      addSheet,
+      deleteSheet,
+      createExam,
+      viewExamDetails,
+      openEditExamModal,
+      saveExamEdits,
+      resendExamToStudents,
+      deleteExamById,
+      closeExamModal,
+      addStudent,
+      editStudentPassword,
+      toggleStudentStatus,
+      publishResultToStudent,
+      saveSecretarySettings,
+      changeStaffPassword
+    });
+
+    populateGradeSelects();
+    applyLogoAssets();
+    detectConnectionSpeed();
+    applyLanguageUI();
+    refreshAllData(false);
+    applySessionUI();
+
+    setInterval(() => {
+      detectConnectionSpeed();
+      expireOutdatedExams().then(() => {
+        if (state.currentUser?.role === "student") renderStudentDashboard();
+        else if (state.currentUser) renderAdminListsAndTables();
+      });
+    }, 60000);
+  </script>
+</body>
+</html>
