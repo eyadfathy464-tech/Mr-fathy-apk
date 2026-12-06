@@ -34,20 +34,30 @@ jobs:
           export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools
           yes | sdkmanager --licenses || true
 
-      - name: Install dependencies and Capacitor Android
+      - name: Prepare web assets and install dependencies
         run: |
           npm install --legacy-peer-deps
           npm install --no-save --legacy-peer-deps @capacitor/assets @capacitor/push-notifications
+
+          # لو مجلد www غير موجود وفيه index.html في الجذر، انسخه إلى www (أو المسار المعتمد في capacitor.config)
+          if [ -f "index.html" ]; then
+            mkdir -p www
+            cp index.html www/index.html
+          fi
+
+      - name: Setup Capacitor Android & Firebase config
+        run: |
           npx cap add android
           mkdir -p android/app
           cp google-services.json android/app/google-services.json
           npx cap sync android
 
-      - name: Generate App Icon
+      - name: Generate App Icon & Final Sync
         run: |
           mkdir -p assets
           cp icon.png assets/icon.png
           npx capacitor-assets generate --android --iconBackgroundColor '#ffffff' --iconBackgroundColorDark '#ffffff'
+          npx cap sync android
 
       - name: Build Debug APK
         run: |
