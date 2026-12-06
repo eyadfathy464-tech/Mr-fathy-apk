@@ -37,8 +37,15 @@ jobs:
       - name: Install dependencies and Capacitor Android
         run: |
           npm install
+          npm install -D @capacitor/assets
           npx cap add android
           npx cap sync android
+
+      - name: Generate App Icon
+        run: |
+          mkdir -p assets
+          cp icon.png assets/icon.png
+          npx capacitor-assets generate --android --iconBackgroundColor '#ffffff' --iconBackgroundColorDark '#ffffff'
 
       - name: Build Debug APK
         run: |
